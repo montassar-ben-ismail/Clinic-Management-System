@@ -1,5 +1,12 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Product documentation
+
+- [Analyse et conception du projet](./PROJECT_ANALYSIS.md)
+- [Features to build](./FEATURES.md)
+
+The repository currently contains the authentication foundation. Patient, scheduling, consultation, billing, notification, and AI assistant modules are described as features to build in the documentation.
+
 ## Getting Started
 
 First, run the development server:
