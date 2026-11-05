@@ -3,7 +3,7 @@ generator client{
     output = "../src/generated/prisma"
 }
 datasource db {
-    provider = "sqlite"
+    provider = "postgresql"
 }
 model User {
     id String @id @default(cuid())
