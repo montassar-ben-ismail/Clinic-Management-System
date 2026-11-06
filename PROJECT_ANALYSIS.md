@@ -90,52 +90,82 @@ Many independent practices and small clinics still use paper records, several sp
 
 ## 5. Use-case diagram
 
-```mermaid
-flowchart LR
-    Admin[Clinic administrator]
-    Doctor[Practitioner]
-    Secretary[Secretary]
-    Patient[Patient]
-    AI[AI assistant]
-    Notify[WhatsApp / SMS]
-    Payment[Payment service]
+The following is written in **PlantUML syntax**, which can be imported or rendered with a PlantUML extension for StarUML. The `actor` declarations produce the standard UML human stick-figure symbols. The `<<include>>` relationships show mandatory behavior reused by another use case.
 
-    subgraph MonCabinet
-        Auth((Authenticate))
-        Settings((Configure clinic))
-        Users((Manage users and roles))
-        Patients((Manage patient records))
-        Agenda((Manage schedule and appointments))
-        Consultation((Manage consultations))
-        Billing((Manage billing and payments))
-        Messages((Manage reminders and notifications))
-        Reports((View dashboards))
-        AIAssist((Request administrative assistance))
-    end
+### Rendered diagram
 
-    Admin --> Auth
-    Admin --> Settings
-    Admin --> Users
-    Admin --> Reports
-    Doctor --> Auth
-    Doctor --> Patients
-    Doctor --> Agenda
-    Doctor --> Consultation
-    Doctor --> AIAssist
-    Secretary --> Auth
-    Secretary --> Patients
-    Secretary --> Agenda
-    Secretary --> Billing
-    Secretary --> Messages
-    Secretary --> Reports
-    Patient --> Auth
-    Patient --> Agenda
-    Patient --> Patients
-    Agenda --> Messages
-    Messages --> Notify
-    Billing --> Payment
-    AIAssist --> Patients
-    AIAssist --> Consultation
+![MonCabinet use-case diagram](./docs/diagrams/MonCabinet_Use_Cases.svg)
+
+### PlantUML source
+
+```plantuml
+@startuml MonCabinet_Use_Cases
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Clinic Administrator" as Admin
+actor "Practitioner" as Doctor
+actor "Secretary" as Secretary
+actor "Patient" as Patient
+actor "AI Assistant" as AI
+actor "WhatsApp / SMS Service" as Notify
+actor "Payment Service" as Payment
+
+rectangle "MonCabinet Clinic Management System" {
+    usecase "Register / Log in" as UC_Auth
+    usecase "Configure clinic" as UC_Settings
+    usecase "Manage users and roles" as UC_Users
+    usecase "Manage patient records" as UC_Patients
+    usecase "Manage schedule and appointments" as UC_Agenda
+    usecase "Book appointment" as UC_Book
+    usecase "Check availability" as UC_Availability
+    usecase "Manage consultations" as UC_Consultation
+    usecase "Manage billing and payments" as UC_Billing
+    usecase "Record payment" as UC_Payment
+    usecase "Manage reminders and notifications" as UC_Messages
+    usecase "View dashboards" as UC_Reports
+    usecase "Request administrative assistance" as UC_AIAssist
+    usecase "Review patient information" as UC_Review
+}
+
+Admin --> UC_Auth
+Admin --> UC_Settings
+Admin --> UC_Users
+Admin --> UC_Reports
+Doctor --> UC_Auth
+Doctor --> UC_Patients
+Doctor --> UC_Agenda
+Doctor --> UC_Consultation
+Doctor --> UC_AIAssist
+Secretary --> UC_Auth
+Secretary --> UC_Patients
+Secretary --> UC_Agenda
+Secretary --> UC_Billing
+Secretary --> UC_Messages
+Secretary --> UC_Reports
+Patient --> UC_Auth
+Patient --> UC_Book
+Patient --> UC_Patients
+AI --> UC_AIAssist
+Notify --> UC_Messages
+Payment --> UC_Payment
+
+UC_Settings .> UC_Auth : <<include>>
+UC_Users .> UC_Auth : <<include>>
+UC_Patients .> UC_Auth : <<include>>
+UC_Agenda .> UC_Auth : <<include>>
+UC_Consultation .> UC_Auth : <<include>>
+UC_Billing .> UC_Auth : <<include>>
+UC_Messages .> UC_Auth : <<include>>
+UC_Reports .> UC_Auth : <<include>>
+UC_Book .> UC_Availability : <<include>>
+UC_Book .> UC_Patients : <<include>>
+UC_Agenda .> UC_Availability : <<include>>
+UC_Billing .> UC_Payment : <<include>>
+UC_AIAssist .> UC_Review : <<include>>
+UC_Review .> UC_Auth : <<include>>
+UC_AIAssist .> UC_Consultation : <<include>>
+@enduml
 ```
 
 ### Important business rules
@@ -151,88 +181,114 @@ flowchart LR
 
 The following diagram represents the target domain model. The `User` model already exists in the repository; the other entities will be introduced incrementally.
 
-```mermaid
-classDiagram
+### Rendered diagram
+
+![MonCabinet class diagram](./docs/diagrams/MonCabinet_Class_Diagram.svg)
+
+### PlantUML source
+
+```plantuml
+@startuml MonCabinet_Class_Diagram
+hide circle
+skinparam classAttributeIconSize 0
+
+package "Organization and access" {
     class Organization {
-        +String id
-        +String name
-        +String taxId
-        +String timezone
-        +String currency
-    }
-    class User {
-        +String id
-        +String email
-        +String name
-        +String passwordHash
-    }
-    class Membership {
-        +String role
-        +String status
-    }
-    class Patient {
-        +String id
-        +String fullName
-        +Date birthDate
-        +String phone
-        +String email
-        +String address
-    }
-    class Practitioner {
-        +String id
-        +String specialty
-        +String licenseNumber
-    }
-    class Appointment {
-        +String id
-        +DateTime startsAt
-        +DateTime endsAt
-        +String status
-        +String reason
-    }
-    class Consultation {
-        +String id
-        +String summary
-        +String privateNotes
-        +DateTime createdAt
-    }
-    class Invoice {
-        +String id
-        +String number
-        +String status
-        +Decimal total
-    }
-    class InvoiceLine {
-        +String label
-        +Decimal quantity
-        +Decimal unitPrice
-    }
-    class Payment {
-        +String id
-        +Decimal amount
-        +String method
-        +String status
-    }
-    class Notification {
-        +String channel
-        +String type
-        +String status
-        +DateTime sentAt
+        +id: String
+        +name: String
+        +taxId: String
+        +timezone: String
+        +currency: String
     }
 
-    Organization "1" --> "many" Membership
-    User "1" --> "many" Membership
-    Organization "1" --> "many" Patient
-    Organization "1" --> "many" Practitioner
-    Patient "1" --> "many" Appointment
-    Practitioner "1" --> "many" Appointment
-    Appointment "0..1" --> "0..1" Consultation
-    Patient "1" --> "many" Consultation
-    Practitioner "1" --> "many" Consultation
-    Patient "1" --> "many" Invoice
-    Invoice "1" --> "many" InvoiceLine
-    Invoice "1" --> "many" Payment
-    Appointment "1" --> "many" Notification
+    class User {
+        +id: String
+        +email: String
+        +name: String
+        +passwordHash: String
+    }
+
+    class Membership {
+        +role: String
+        +status: String
+    }
+}
+
+package "Patient care" {
+    class Patient {
+        +id: String
+        +fullName: String
+        +birthDate: Date
+        +phone: String
+        +email: String
+        +address: String
+    }
+
+    class Practitioner {
+        +id: String
+        +specialty: String
+        +licenseNumber: String
+    }
+
+    class Appointment {
+        +id: String
+        +startsAt: DateTime
+        +endsAt: DateTime
+        +status: String
+        +reason: String
+    }
+
+    class Consultation {
+        +id: String
+        +summary: String
+        +privateNotes: String
+        +createdAt: DateTime
+    }
+}
+
+package "Billing and communication" {
+    class Invoice {
+        +id: String
+        +number: String
+        +status: String
+        +total: Decimal
+    }
+
+    class InvoiceLine {
+        +label: String
+        +quantity: Decimal
+        +unitPrice: Decimal
+    }
+
+    class Payment {
+        +id: String
+        +amount: Decimal
+        +method: String
+        +status: String
+    }
+
+    class Notification {
+        +channel: String
+        +type: String
+        +status: String
+        +sentAt: DateTime
+    }
+}
+
+Organization "1" -- "many" Membership
+User "1" -- "many" Membership
+Organization "1" -- "many" Patient
+Organization "1" -- "many" Practitioner
+Patient "1" -- "many" Appointment
+Practitioner "1" -- "many" Appointment
+Appointment "0..1" -- "0..1" Consultation
+Patient "1" -- "many" Consultation
+Practitioner "1" -- "many" Consultation
+Patient "1" -- "many" Invoice
+Invoice "1" *-- "many" InvoiceLine
+Invoice "1" *-- "many" Payment
+Appointment "1" -- "many" Notification
+@enduml
 ```
 
 ## 7. Proposed technical architecture
