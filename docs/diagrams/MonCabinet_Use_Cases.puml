@@ -1,0 +1,67 @@
+@startuml MonCabinet_Use_Cases
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Clinic Administrator" as Admin
+actor "Practitioner" as Doctor
+actor "Secretary" as Secretary
+actor "Patient" as Patient
+actor "AI Assistant" as AI
+actor "WhatsApp / SMS Service" as Notify
+actor "Payment Service" as Payment
+
+rectangle "MonCabinet Clinic Management System" {
+    usecase "Register / Log in" as UC_Auth
+    usecase "Configure clinic" as UC_Settings
+    usecase "Manage users and roles" as UC_Users
+    usecase "Manage patient records" as UC_Patients
+    usecase "Manage schedule and appointments" as UC_Agenda
+    usecase "Book appointment" as UC_Book
+    usecase "Check availability" as UC_Availability
+    usecase "Manage consultations" as UC_Consultation
+    usecase "Manage billing and payments" as UC_Billing
+    usecase "Record payment" as UC_Payment
+    usecase "Manage reminders and notifications" as UC_Messages
+    usecase "View dashboards" as UC_Reports
+    usecase "Request administrative assistance" as UC_AIAssist
+    usecase "Review patient information" as UC_Review
+}
+
+Admin --> UC_Auth
+Admin --> UC_Settings
+Admin --> UC_Users
+Admin --> UC_Reports
+Doctor --> UC_Auth
+Doctor --> UC_Patients
+Doctor --> UC_Agenda
+Doctor --> UC_Consultation
+Doctor --> UC_AIAssist
+Secretary --> UC_Auth
+Secretary --> UC_Patients
+Secretary --> UC_Agenda
+Secretary --> UC_Billing
+Secretary --> UC_Messages
+Secretary --> UC_Reports
+Patient --> UC_Auth
+Patient --> UC_Book
+Patient --> UC_Patients
+AI --> UC_AIAssist
+Notify --> UC_Messages
+Payment --> UC_Payment
+
+UC_Settings .> UC_Auth : <<include>>
+UC_Users .> UC_Auth : <<include>>
+UC_Patients .> UC_Auth : <<include>>
+UC_Agenda .> UC_Auth : <<include>>
+UC_Consultation .> UC_Auth : <<include>>
+UC_Billing .> UC_Auth : <<include>>
+UC_Messages .> UC_Auth : <<include>>
+UC_Reports .> UC_Auth : <<include>>
+UC_Book .> UC_Availability : <<include>>
+UC_Book .> UC_Patients : <<include>>
+UC_Agenda .> UC_Availability : <<include>>
+UC_Billing .> UC_Payment : <<include>>
+UC_AIAssist .> UC_Review : <<include>>
+UC_Review .> UC_Auth : <<include>>
+UC_AIAssist .> UC_Consultation : <<include>>
+@enduml
