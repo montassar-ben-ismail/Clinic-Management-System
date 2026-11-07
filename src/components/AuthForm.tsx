@@ -15,6 +15,7 @@ export default function AuthForm({mode}:AuthFormProps){
     const [name ,setName] = useState("");
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
+    const [confirmPassword,setConfirmPassword] = useState("");
 
     //le message d'erreur a afficher (vide = aucune erreur)
     const [error , setError] = useState("");
@@ -36,7 +37,7 @@ export default function AuthForm({mode}:AuthFormProps){
                 headers:{"Content-Type": "application/json"},
                 //le nom n'est envoyer qu'a l'inscription
                 body: JSON.stringify(
-                    isRegister? {name,email,password} : {email,password}
+                    isRegister? {name,email,password,confirmPassword} : {email,password}
                 ),
             });
         const data=await response.json();
@@ -63,7 +64,8 @@ export default function AuthForm({mode}:AuthFormProps){
         {/* Le champ nom n'apparait qu'a linscription*/ }
         {isRegister&&(<input type="text" placeholder="Nom" value={name} onChange={(e)=>setName(e.target.value)} className="rounded border p-2" required></input>)}
         <input type="email" placeholder="exemple@email.com" value={email} onChange={(e)=>setEmail(e.target.value)} className="rounded border p-2" required></input>
-        <input type="password" placeholder="**********" value={password} onChange={(e)=>setPassword(e.target.value)} className="rounded border p-2"></input>
+        <input type="password" placeholder="mot de passe" value={password} onChange={(e)=>setPassword(e.target.value)} className="rounded border p-2"></input>
+        {isRegister && (<input type="password" placeholder="confirmer le mot de passe" value={confirmPassword} onChange={(e)=> setConfirmPassword(e.target.value)} className="rounded border p-2" required></input>)}
         {/*le message d'erreur n'apparait que s'il y en a un */}
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={loading} className="rounded bg-black p-2 text-white disabled:opacity-50">{loading ? "Envoi...":isRegister ? "S'inscrire" : "Se connecter"}</button>

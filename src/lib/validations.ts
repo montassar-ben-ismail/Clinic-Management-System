@@ -9,6 +9,11 @@ export const registerSchema = z.object({
     email: z.string().email("Adresse email invalide"),
     //le mot de passe  : au moins 8 caractères
     password: z.string().min(8,"Le mot de passe doit contenir au moins 8 caractères"),
+    
+    confirmPassword: z.string().min(8,"La confirmation est obligatoire"),
+}).refine((data)=> data.password === data.confirmPassword ,{
+    message:"Le mot de passe ne correspondent pas",
+    path:["confirmPassword"],
 });
 //règles pour la connection : un email et un password
 export const loginSchema=z.object({
