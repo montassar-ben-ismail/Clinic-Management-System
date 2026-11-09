@@ -112,7 +112,6 @@ actor "WhatsApp / SMS Service" as Notify
 actor "Payment Service" as Payment
 
 rectangle "MonCabinet Clinic Management System" {
-    usecase "Register / Log in" as UC_Auth
     usecase "Configure clinic" as UC_Settings
     usecase "Manage users and roles" as UC_Users
     usecase "Manage patient records" as UC_Patients
@@ -128,43 +127,60 @@ rectangle "MonCabinet Clinic Management System" {
     usecase "Review patient information" as UC_Review
 }
 
-Admin --> UC_Auth
+note bottom of Admin
+  Authenticated / logged in
+end note
+note bottom of Doctor
+  Authenticated / logged in
+end note
+note bottom of Secretary
+  Authenticated / logged in
+end note
+note bottom of Patient
+  Authenticated / logged in
+end note
+note bottom of AI
+  Authenticated / logged in
+end note
+note bottom of Notify
+  Authenticated / logged in
+end note
+note bottom of Payment
+  Authenticated / logged in
+end note
+
 Admin --> UC_Settings
 Admin --> UC_Users
 Admin --> UC_Reports
-Doctor --> UC_Auth
 Doctor --> UC_Patients
 Doctor --> UC_Agenda
 Doctor --> UC_Consultation
 Doctor --> UC_AIAssist
-Secretary --> UC_Auth
 Secretary --> UC_Patients
 Secretary --> UC_Agenda
 Secretary --> UC_Billing
 Secretary --> UC_Messages
 Secretary --> UC_Reports
-Patient --> UC_Auth
-Patient --> UC_Book
-Patient --> UC_Patients
-AI --> UC_AIAssist
-Notify --> UC_Messages
-Payment --> UC_Payment
+Patient -[norank]left-> UC_Book
+Patient -[norank]left-> UC_Patients
+AI -[norank]left-> UC_AIAssist
+Notify -[norank]left-> UC_Messages
+Payment -[norank]left-> UC_Payment
 
-UC_Settings .> UC_Auth : <<include>>
-UC_Users .> UC_Auth : <<include>>
-UC_Patients .> UC_Auth : <<include>>
-UC_Agenda .> UC_Auth : <<include>>
-UC_Consultation .> UC_Auth : <<include>>
-UC_Billing .> UC_Auth : <<include>>
-UC_Messages .> UC_Auth : <<include>>
-UC_Reports .> UC_Auth : <<include>>
 UC_Book .> UC_Availability : <<include>>
 UC_Book .> UC_Patients : <<include>>
 UC_Agenda .> UC_Availability : <<include>>
 UC_Billing .> UC_Payment : <<include>>
 UC_AIAssist .> UC_Review : <<include>>
-UC_Review .> UC_Auth : <<include>>
 UC_AIAssist .> UC_Consultation : <<include>>
+
+Admin -[hidden]right-> Doctor
+Doctor -[hidden]right-> Secretary
+UC_Messages -[hidden]right- Patient
+UC_Settings -[hidden]down-> Patient
+Patient -[hidden]right-> AI
+AI -[hidden]right-> Notify
+Notify -[hidden]right-> Payment
 @enduml
 ```
 
@@ -275,19 +291,19 @@ package "Billing and communication" {
     }
 }
 
-Organization "1" -- "many" Membership
-User "1" -- "many" Membership
-Organization "1" -- "many" Patient
-Organization "1" -- "many" Practitioner
-Patient "1" -- "many" Appointment
-Practitioner "1" -- "many" Appointment
+Organization "1" -- "*" Membership
+User "1" -- "*" Membership
+Organization "1" -- "*" Patient
+Organization "1" -- "*" Practitioner
+Patient "1" -- "*" Appointment
+Practitioner "1" -- "*" Appointment
 Appointment "0..1" -- "0..1" Consultation
-Patient "1" -- "many" Consultation
-Practitioner "1" -- "many" Consultation
-Patient "1" -- "many" Invoice
-Invoice "1" *-- "many" InvoiceLine
-Invoice "1" *-- "many" Payment
-Appointment "1" -- "many" Notification
+Patient "1" -- "*" Consultation
+Practitioner "1" -- "*" Consultation
+Patient "1" -- "*" Invoice
+Invoice "1" *-- "*" InvoiceLine
+Invoice "1" *-- "*" Payment
+Appointment "1" -- "*" Notification
 @enduml
 ```
 

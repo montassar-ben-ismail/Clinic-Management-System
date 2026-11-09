@@ -85,17 +85,17 @@ package "Billing and communication" {
     }
 }
 
-Organization "1" -- "many" Membership
-User "1" -- "many" Membership
-Organization "1" -- "many" Patient
-Organization "1" -- "many" Practitioner
-Patient "1" -- "many" Appointment
-Practitioner "1" -- "many" Appointment
+Organization "1" -- "*" Membership
+User "1" -- "*" Membership
+Organization "1" -- "*" Patient
+Organization "1" -- "*" Practitioner
+Patient "1" -- "*" Appointment
+Practitioner "1" -- "*" Appointment
 Appointment "0..1" -- "0..1" Consultation
-Patient "1" -- "many" Consultation
-Practitioner "1" -- "many" Consultation
-Patient "1" -- "many" Invoice
-Invoice "1" *-- "many" InvoiceLine
-Invoice "1" *-- "many" Payment
-Appointment "1" -- "many" Notification
+Patient "1" -- "*" Consultation
+Practitioner "1" -- "*" Consultation
+Patient "1" -- "*" Invoice
+Invoice "1" *-- "*" InvoiceLine
+Invoice "1" *-- "*" Payment
+Appointment "1" -- "*" Notification
 @enduml
