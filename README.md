@@ -9,6 +9,17 @@ The repository currently contains the authentication foundation. Patient, schedu
 
 ## Getting Started
 
+### Environment variables
+
+Create a `.env` file in the project root using `.env.example` as a template:
+
+```env
+DATABASE_URL="file:./dev.db"
+SESSION_SECRET="replace-with-a-long-random-development-secret"
+```
+
+`SESSION_SECRET` is required by the authentication and clinic API routes. Restart the development server after creating or changing `.env`.
+
 First, run the development server:
 
 ```bash
