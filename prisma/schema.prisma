@@ -6,9 +6,22 @@ datasource db {
     provider = "sqlite"
 }
 model User {
-    id String @id @default(cuid())
-    email String @unique
-    name String?
+    id        String  @id @default(cuid())
+    email     String  @unique
+    name      String?
     passwordHash String
     createdAt DateTime @default(now())
+    clinic    Clinic?
+}
+
+model Clinic {
+    id         String   @id @default(cuid())
+    ownerId    String   @unique
+    name       String
+    address    String
+    phone      String
+    specialty  String
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+    owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
 }

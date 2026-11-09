@@ -16,7 +16,20 @@ export const loginSchema=z.object({
     password: z.string().min(1,"Le mot de passe est obligatoire"),
 
 });
+
+export const clinicSchema = z.object({
+    name: z.string().trim().min(2, "Clinic name must contain at least 2 characters"),
+    address: z.string().trim().min(2, "Clinic address must contain at least 2 characters"),
+    phone: z.string().trim().min(7, "Clinic phone must contain at least 7 characters"),
+    specialty: z.string().trim().min(2, "Clinic specialty must contain at least 2 characters"),
+});
+
+export const updateClinicSchema = clinicSchema.partial().refine(
+    (clinic) => Object.keys(clinic).length > 0,
+    "At least one clinic field is required",
+);
 //on fabrique les types TypeScript a partir des règles ci-dessus
 //pour que l'éditeur sache a quoi ressemble les données valides
 export type RegisterInput=z.infer<typeof registerSchema>;
 export type LoginInput=z.infer<typeof loginSchema>;
+export type ClinicInput=z.infer<typeof clinicSchema>;

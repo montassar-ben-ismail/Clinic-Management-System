@@ -46,3 +46,8 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Clinic
+ * 
+ */
+export type Clinic = Prisma.ClinicModel

@@ -13,7 +13,7 @@ This document is the reference list for planned features. The checkboxes represe
 ### MVP
 
 - [ ] Implement authentication: registration, login, logout, and current-session verification.
-- [ ] Create a clinic and its profile (name, address, phone, specialty).
+- [x] Create a clinic and its profile (name, address, phone, specialty).
 - [ ] Invite users to a clinic.
 - [ ] Manage `ADMIN`, `PRACTITIONER`, and `SECRETARY` roles.
 - [ ] Define permissions by module.
