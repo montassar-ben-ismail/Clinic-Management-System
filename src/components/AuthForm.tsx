@@ -16,6 +16,7 @@ export default function AuthForm({mode}:AuthFormProps){
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
     const [confirmPassword,setConfirmPassword] = useState("");
+    const [role,setRole]=useState< "USER" | "ADMIN" >("USER");
 
     //le message d'erreur a afficher (vide = aucune erreur)
     const [error , setError] = useState("");
@@ -37,7 +38,7 @@ export default function AuthForm({mode}:AuthFormProps){
                 headers:{"Content-Type": "application/json"},
                 //le nom n'est envoyer qu'a l'inscription
                 body: JSON.stringify(
-                    isRegister? {name,email,password,confirmPassword} : {email,password}
+                    isRegister? {name,email,password,confirmPassword,role} : {email,password}
                 ),
             });
         const data=await response.json();
@@ -66,6 +67,16 @@ export default function AuthForm({mode}:AuthFormProps){
         <input type="email" placeholder="exemple@email.com" value={email} onChange={(e)=>setEmail(e.target.value)} className="rounded border p-2" required></input>
         <input type="password" placeholder="mot de passe" value={password} onChange={(e)=>setPassword(e.target.value)} className="rounded border p-2"></input>
         {isRegister && (<input type="password" placeholder="confirmer le mot de passe" value={confirmPassword} onChange={(e)=> setConfirmPassword(e.target.value)} className="rounded border p-2" required></input>)}
+        {isRegister && (
+            <select
+                value={role}
+                onChange={(e)=>setRole(e.target.value as "USER" | "ADMIN")}
+                className="rounded border p-2"
+            >
+                <option value="USER">Utilisateur</option>
+                <option value="ADMIN">Administrateur</option>
+            </select>
+        )}
         {/*le message d'erreur n'apparait que s'il y en a un */}
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={loading} className="rounded bg-black p-2 text-white disabled:opacity-50">{loading ? "Envoi...":isRegister ? "S'inscrire" : "Se connecter"}</button>
