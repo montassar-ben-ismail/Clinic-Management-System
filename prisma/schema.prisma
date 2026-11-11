@@ -17,3 +17,11 @@ model User {
     role Role @default(USER)
     createdAt DateTime @default(now())
 }
+model PasswordResetCode{
+    id String @id @default(cuid())
+    email String
+    codeHash String
+    expireAt DateTime
+    verifiedAt DateTime?
+    createdAt DateTime @default(now())
+}
