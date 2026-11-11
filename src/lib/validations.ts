@@ -24,6 +24,19 @@ export const loginSchema=z.object({
     password: z.string().min(1,"Le mot de passe est obligatoire"),
 
 });
+
+//les regles pour reset password
+export const resetPasswordSchema = z.object({
+    newPassword:z.string().min(8,"Le mot de passe doit contenir au moin 8 caractères"),
+    confirmNewPassword:z.string().min(8,"La confirmation est obligatoire"),
+}).refine(
+    (data)=> data.newPassword === data.confirmNewPassword,
+    {
+        message: "Les mots de passe ne correspondent pas",
+        path:["confirmNewPassword"]
+    }
+);
+
 //on fabrique les types TypeScript a partir des règles ci-dessus
 //pour que l'éditeur sache a quoi ressemble les données valides
 export type RegisterInput=z.infer<typeof registerSchema>;
