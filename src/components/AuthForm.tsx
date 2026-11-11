@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 //le composant recoit une propriété "mode" : "login" ou "register"
 type AuthFormProps={
@@ -80,6 +81,12 @@ export default function AuthForm({mode}:AuthFormProps){
         {/*le message d'erreur n'apparait que s'il y en a un */}
         {error && <p className="text-sm text-red-600">{error}</p>}
         <button type="submit" disabled={loading} className="rounded bg-black p-2 text-white disabled:opacity-50">{loading ? "Envoi...":isRegister ? "S'inscrire" : "Se connecter"}</button>
+        {!isRegister && 
+            <Link 
+                href="/forgot-password"
+                className="text-center text-sm text-blue-600 hover:underline"
+            >mot de passe oblié?
+            </Link>}
         </form>
     );
 }
