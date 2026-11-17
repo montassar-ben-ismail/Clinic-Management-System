@@ -21,7 +21,7 @@ model User {
 
     totpSecret String?
     totpPendingSecret String?
-    recoveryCodeHash String[]
+    recoveryCodeHash String[] @default([])
 
     createdAt DateTime @default(now())
 }
