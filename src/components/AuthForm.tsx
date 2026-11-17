@@ -85,7 +85,7 @@ export default function AuthForm({mode}:AuthFormProps){
             <Link 
                 href="/forgot-password"
                 className="text-center text-sm text-blue-600 hover:underline"
-            >mot de passe oblié?
+            >mot de passe oublié?
             </Link>}
         </form>
     );

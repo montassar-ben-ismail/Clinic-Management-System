@@ -34,12 +34,17 @@ export async function POST(request:Request){
         { status : 401}
     );
     }
+    const lastLoginAt=new Date();
+    await prisma.user.update({
+        where:{id:user.id},
+        data:{lastLoginAt}
+    })
     //4.tous est bon: on crée la session (JWT dans le cookie)
     await createSession(user.id);
 
     //on revoie les infos publiques , jamais le passwordHach
     return NextResponse.json({
-        user : {id : user.id , name : user.name , email : user.email },
+        user : {id : user.id , name : user.name , email : user.email,lastLoginAt },
     });
 
 }
