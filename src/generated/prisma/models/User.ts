@@ -30,6 +30,10 @@ export type UserMinAggregateOutputType = {
   name: string | null
   passwordHash: string | null
   role: $Enums.Role | null
+  lastLoginAt: Date | null
+  lastMfaVerifiedAt: Date | null
+  totpSecret: string | null
+  totpPendingSecret: string | null
   createdAt: Date | null
 }
 
@@ -39,6 +43,10 @@ export type UserMaxAggregateOutputType = {
   name: string | null
   passwordHash: string | null
   role: $Enums.Role | null
+  lastLoginAt: Date | null
+  lastMfaVerifiedAt: Date | null
+  totpSecret: string | null
+  totpPendingSecret: string | null
   createdAt: Date | null
 }
 
@@ -48,6 +56,11 @@ export type UserCountAggregateOutputType = {
   name: number
   passwordHash: number
   role: number
+  lastLoginAt: number
+  lastMfaVerifiedAt: number
+  totpSecret: number
+  totpPendingSecret: number
+  recoveryCodeHash: number
   createdAt: number
   _all: number
 }
@@ -59,6 +72,10 @@ export type UserMinAggregateInputType = {
   name?: true
   passwordHash?: true
   role?: true
+  lastLoginAt?: true
+  lastMfaVerifiedAt?: true
+  totpSecret?: true
+  totpPendingSecret?: true
   createdAt?: true
 }
 
@@ -68,6 +85,10 @@ export type UserMaxAggregateInputType = {
   name?: true
   passwordHash?: true
   role?: true
+  lastLoginAt?: true
+  lastMfaVerifiedAt?: true
+  totpSecret?: true
+  totpPendingSecret?: true
   createdAt?: true
 }
 
@@ -77,6 +98,11 @@ export type UserCountAggregateInputType = {
   name?: true
   passwordHash?: true
   role?: true
+  lastLoginAt?: true
+  lastMfaVerifiedAt?: true
+  totpSecret?: true
+  totpPendingSecret?: true
+  recoveryCodeHash?: true
   createdAt?: true
   _all?: true
 }
@@ -159,6 +185,11 @@ export type UserGroupByOutputType = {
   name: string | null
   passwordHash: string
   role: $Enums.Role
+  lastLoginAt: Date | null
+  lastMfaVerifiedAt: Date | null
+  totpSecret: string | null
+  totpPendingSecret: string | null
+  recoveryCodeHash: string[]
   createdAt: Date
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
@@ -189,6 +220,11 @@ export type UserWhereInput = {
   name?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  lastMfaVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  totpPendingSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  recoveryCodeHash?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
 
@@ -198,6 +234,11 @@ export type UserOrderByWithRelationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  recoveryCodeHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -210,6 +251,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  lastMfaVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  totpPendingSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  recoveryCodeHash?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }, "id" | "email">
 
@@ -219,6 +265,11 @@ export type UserOrderByWithAggregationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  recoveryCodeHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
@@ -234,6 +285,11 @@ export type UserScalarWhereWithAggregatesInput = {
   name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
+  lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  lastMfaVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  totpSecret?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  totpPendingSecret?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  recoveryCodeHash?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
@@ -243,6 +299,11 @@ export type UserCreateInput = {
   name?: string | null
   passwordHash: string
   role?: $Enums.Role
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
 }
 
@@ -252,6 +313,11 @@ export type UserUncheckedCreateInput = {
   name?: string | null
   passwordHash: string
   role?: $Enums.Role
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
 }
 
@@ -261,6 +327,11 @@ export type UserUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -270,6 +341,11 @@ export type UserUncheckedUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -279,6 +355,11 @@ export type UserCreateManyInput = {
   name?: string | null
   passwordHash: string
   role?: $Enums.Role
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
 }
 
@@ -288,6 +369,11 @@ export type UserUpdateManyMutationInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -297,7 +383,20 @@ export type UserUncheckedUpdateManyInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -306,6 +405,11 @@ export type UserCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrder
+  totpSecret?: Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrder
+  recoveryCodeHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -315,6 +419,10 @@ export type UserMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrder
+  totpSecret?: Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -324,7 +432,15 @@ export type UserMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrder
+  totpSecret?: Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type UserCreaterecoveryCodeHashInput = {
+  set: string[]
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -339,6 +455,15 @@ export type EnumRoleFieldUpdateOperationsInput = {
   set?: $Enums.Role
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type UserUpdaterecoveryCodeHashInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -351,6 +476,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -360,6 +490,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -369,6 +504,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -378,10 +518,15 @@ export type UserSelectScalar = {
   name?: boolean
   passwordHash?: boolean
   role?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "role" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "role" | "lastLoginAt" | "lastMfaVerifiedAt" | "totpSecret" | "totpPendingSecret" | "recoveryCodeHash" | "createdAt", ExtArgs["result"]["user"]>
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
@@ -392,6 +537,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string | null
     passwordHash: string
     role: $Enums.Role
+    lastLoginAt: Date | null
+    lastMfaVerifiedAt: Date | null
+    totpSecret: string | null
+    totpPendingSecret: string | null
+    recoveryCodeHash: string[]
     createdAt: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -821,6 +971,11 @@ export interface UserFieldRefs {
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
+  readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly lastMfaVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly totpSecret: Prisma.FieldRef<"User", 'String'>
+  readonly totpPendingSecret: Prisma.FieldRef<"User", 'String'>
+  readonly recoveryCodeHash: Prisma.FieldRef<"User", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     

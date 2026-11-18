@@ -15,8 +15,18 @@ model User {
     name String?
     passwordHash String
     role Role @default(USER)
+
+    lastLoginAt DateTime?
+    lastMfaVerifiedAt DateTime?
+
+    totpSecret String?
+    totpPendingSecret String?
+    recoveryCodeHash String[] @default([])
+
     createdAt DateTime @default(now())
 }
+
+
 model PasswordResetCode{
     id String @id @default(cuid())
     email String
