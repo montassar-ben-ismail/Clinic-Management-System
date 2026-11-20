@@ -1,0 +1,39 @@
+name : Continues Integration
+on:
+    push:
+        branches:
+            - main
+            - dev
+            - auth
+            - ML_feature
+    pull_request:
+        branches:
+            - main
+            - dev
+jobs:
+    typecheck:
+        name: TypeScript
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout
+              uses: actions/checkout@v4
+
+            - name: setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+                cache: npm
+            
+            - name:  install dependencies
+              run: npm ci
+
+            - name: generate Next.js types
+              run: npx next typegen
+
+            - name: type check
+              run: npx tsc --noEmit
+    #build
+
+
+    #docker
+
