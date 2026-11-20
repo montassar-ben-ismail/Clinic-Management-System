@@ -1,5 +1,5 @@
 name : Continues Integration
-on:
+on:    #triggers de CI
     push:
         branches:
             - main
@@ -13,25 +13,25 @@ on:
 jobs:
     typecheck:
         name: TypeScript
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-latest  #vm de github pour tourner les jobs
         steps:
-            - name: checkout
+            - name: checkout    #copie le contenu de repos github dans la vm runner
               uses: actions/checkout@v4
 
-            - name: setup Node.js
+            - name: setup Node.js  #installer nodeJS
               uses: actions/setup-node@v4
               with:
                 node-version: 22
-                cache: npm
+                cache: npm       #pour accelerer les prochaines npm ci
             
-            - name:  install dependencies
+            - name:  install dependencies  # installer les dependencies
               run: npm ci
 
-            - name: generate Next.js types
+            - name: generate Next.js types  # génerer les types spéciaux
               run: npx next typegen
 
-            - name: type check
-              run: npx tsc --noEmit
+            - name: type check    # verifier les types (lancer le compilateur TS)
+              run: npx tsc --noEmit  # --noEmit : verifier les types sans géneration de fichier JS
     #build
 
 
