@@ -8,6 +8,14 @@ import {
     createSessionToken ,
     verifySessionToken
 } from "@/lib/session-core";
+
+import { 
+    MFA_PENDING_COOKIE,
+    createMfaPendingToken,
+    verifyMfaPendingToken
+ } from "@/lib/session-core";
+
+
 //créer une session : on fabrique un jwt et on le range dans un cookie
 export async function createSession(userId:string){
     const token = await createSessionToken({userId});
@@ -36,3 +44,34 @@ export async function deleteSession(){
     const cookieStore=await cookies();
     cookieStore.delete(SESSION_COOKIE);
 }
+
+
+export async function createMfaPendingSession(userId:string){
+    const token= await createMfaPendingToken({
+        userId,
+        purpose:"mfa"
+    })
+    const cookieStore = await cookies();
+
+    cookieStore.set(
+        MFA_PENDING_COOKIE,
+        token,
+        {
+            httpOnly:true,
+            secure:process.env.NODE_ENV==="production",
+            sameSite:"lax",
+            path:"/",
+            maxAge:60 * 10
+        });
+}
+export async function getMfaPendingSession(){
+    const cookieStore=await cookies();
+    const token = cookieStore.get(MFA_PENDING_COOKIE)?.value
+    return verifyMfaPendingToken(token);
+
+}
+
+export async function deleteMfaPendingSession(){
+    const cookieStore = await cookies();
+    cookieStore.delete(MFA_PENDING_COOKIE);
+};

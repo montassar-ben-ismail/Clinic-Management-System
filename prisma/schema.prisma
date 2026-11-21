@@ -3,12 +3,35 @@ generator client{
     output = "../src/generated/prisma"
 }
 datasource db {
-    provider = "sqlite"
+    provider = "postgresql"
+}
+enum Role {
+    USER
+    ADMIN
 }
 model User {
     id String @id @default(cuid())
     email String @unique
     name String?
     passwordHash String
+    role Role @default(USER)
+
+    lastLoginAt DateTime?
+    lastMfaVerifiedAt DateTime?
+
+    totpSecret String?
+    totpPendingSecret String?
+    recoveryCodeHash String[] @default([])
+
+    createdAt DateTime @default(now())
+}
+
+
+model PasswordResetCode{
+    id String @id @default(cuid())
+    email String
+    codeHash String
+    expireAt DateTime
+    verifiedAt DateTime?
     createdAt DateTime @default(now())
 }

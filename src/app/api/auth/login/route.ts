@@ -2,7 +2,18 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
-import { createSession } from "@/lib/session";
+import { createMfaPendingSession,createSession } from "@/lib/session";
+
+
+const DAY_MS=24*60*60*1000;
+
+function isOlderThan(date:Date | null,days:number) : boolean{
+    if(!date){
+        return true;
+    }
+    return Date.now()-date.getTime() >days* DAY_MS;
+}
+
 
 //execute quand on envoie une requete POST a api/auth/login
 export async function POST(request:Request){
@@ -34,12 +45,25 @@ export async function POST(request:Request){
         { status : 401}
     );
     }
-    //4.tous est bon: on crée la session (JWT dans le cookie)
+    const mfaRequired= isOlderThan(user.lastLoginAt,7) || isOlderThan(user.lastMfaVerifiedAt,30) || !user.totpSecret;
+    if (mfaRequired){
+        await createMfaPendingSession(user.id);
+        return NextResponse.json({
+            mfaRequired:true,
+            setupRequired:!user.totpSecret
+        });
+    }
+    const lastLoginAt=new Date();
+    await prisma.user.update({
+        where:{id:user.id},
+        data:{lastLoginAt}
+    });
     await createSession(user.id);
 
     //on revoie les infos publiques , jamais le passwordHach
     return NextResponse.json({
-        user : {id : user.id , name : user.name , email : user.email },
+        mfaRequired:false,
+        user : {id : user.id , name : user.name , email : user.email,role:user.role },
     });
 
 }

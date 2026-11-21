@@ -1,0 +1,169 @@
+"use client";
+
+import React, { useState } from 'react';
+
+export default function ObesityFormSimple(){
+    const [form,setForm]=useState({
+        Age:"",
+        FCVC:"",
+        NCP:"",
+        CH2O:"",
+        FAF:"",
+        TUE:"",
+        Gender:"Female",
+        family_history_with_overweight:"yes",
+        FAVC:"yes",
+        CAEC:"Sometimes",
+        SMOKE:"no",
+        SCC:"no",
+        CALC:"Sometimes",
+        MTRANS:"Walking",
+    });
+    const [result,setResult]=useState("");
+
+    function handleChange(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>){
+        setForm({...form,[e.target.name]:e.target.value});
+
+    }
+    function handleSubmit(e:React.FormEvent){
+        e.preventDefault();
+
+        const payload={
+            ...form,
+            Age: Number(form.Age),
+            FCVC: Number(form.FCVC),
+            NCP: Number(form.NCP),
+            CH2O: Number(form.CH2O),
+            FAF: Number(form.FAF),
+            TUE: Number(form.TUE),
+        };
+        setResult(JSON.stringify(payload,null,2));
+    }
+
+    return (
+        <div className='min-h-screen bg-slate-100 p-6'>
+            <div className='mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm'>
+                <h1 className='mb-4 text-xl font-bold'>Formulaire ML</h1>
+                <form onSubmit={handleSubmit} className='space-y-3'>
+
+                    <div>
+                        <label className='mb-1 block text-sm font-medium'>Age</label>
+                        <input name="Age" value={form.Age} onChange={handleChange} min="1" placeholder='Age' type="number" className='w-full rounded border p-2' required/>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">antécédents familiaux de surpoids</label>
+                        <select name="family_history_with_overweight" value={form.family_history_with_overweight} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">consommation fréquente d'aliment riche en calories</label>
+                        <select name="FAVC" value={form.FAVC} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className='mb-1 block text-sm font-medium'>fréquence de consommation des légumes</label>
+                        <select name="FCVC" value={form.FCVC} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="1">jamais</option>
+                            <option value="2">parfois</option>
+                            <option value="3">toujours</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">nombre des repas principaux par jour</label>
+                        <select name="NCP" value={form.NCP} onChange={handleChange} className='w-full rounded border p-2' >
+                            <option value="1"> un seul </option>
+                            <option value="2">deux repas</option>
+                            <option value="3">3 repas</option>
+                            <option value="4">4 repas</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">consommation d'aliments entre les repas</label>
+                        <select name="CAEC" value={form.CAEC} onChange={handleChange}  className="w-full rounded border p-2">
+                            <option value="no">non</option>
+                            <option value="Sometimes">parfois</option>
+                            <option value="Frequently">fréquemment</option>
+                            <option value="Always">toujours </option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">consommation quotidienne de l'eau</label>
+                            <select name="CH2O" value={form.CH2O} onChange={handleChange} className="w-full rounded border p-2">
+                                <option value="1">moins de 1 litre</option>
+                                <option value="2">entre 1 et 2 litres</option>
+                                <option value="3">plus de 2 litres</option>
+                            </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">fréquence de consommation d'alcool</label>
+                        <select name="CALC" value={form.CALC} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="no">no</option>
+                            <option value="Sometimes">parfois</option>
+                            <option value="Frequently">fréquemment</option>
+                            <option value="Always">toujours</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">est ce que vous fumer</label>
+                        <select name="SMOKE" value={form.SMOKE} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">est ce que vous surveillez vos besoin et consommation caloriques?</label>
+                        <select name="SCC" value={form.SCC} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">fréquence d'activité physique</label>
+                        <select name="FAF" value={form.FAF} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="0">acune activité</option>
+                            <option value="1">1 à 2 jours activité par semaine</option>
+                            <option value="2">2 à 4 jours activité par semaine</option>
+                            <option value="3"> plus de 4 jours d'activité par semaine</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">temps passer devant les écrans</label>
+                        <select name="TUE" value={form.TUE} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="0">entre 0 et 2 heures par jour</option>
+                            <option value="1">entre 3 et 5 heures par jour</option>
+                            <option value="2">plus de 5 heures par jour</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="mb-1 block text-sm font-medium">moyenne de transport utiliser</label>
+                        <select name="MTRANS" value={form.MTRANS} onChange={handleChange} className='w-full rounded border p-2'>
+                            <option value="Automobile">voiture</option>
+                            <option value="Motorbike">moto</option>
+                            <option value="Bike">vélo</option>
+                            <option value="Public_Transportation">transports en commun</option>
+                            <option value="Walking">marche à pied</option>
+                        </select>
+                    </div>
+                    <button type="submit" className="rounded bg-black px-4 py-2 text-white">valider</button>
+                </form>
+
+            </div>
+        </div>
+    )
+}
