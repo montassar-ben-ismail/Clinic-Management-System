@@ -2,14 +2,22 @@
 
 import React, { useState } from 'react';
 
+type Prediction={
+    prediction:string;
+    predictionFr:string;
+    confidence:number;
+    probabilities:{label:string;labelFr:string;probability:number}[];
+    model:{name:string;version:string};
+};
+
 export default function ObesityFormSimple(){
     const [form,setForm]=useState({
         Age:"",
-        FCVC:"",
-        NCP:"",
-        CH2O:"",
-        FAF:"",
-        TUE:"",
+        FCVC:2,
+        NCP:3,
+        CH2O:2,
+        FAF:1,
+        TUE:1,
         Gender:"Female",
         family_history_with_overweight:"yes",
         FAVC:"yes",
@@ -19,14 +27,19 @@ export default function ObesityFormSimple(){
         CALC:"Sometimes",
         MTRANS:"Walking",
     });
-    const [result,setResult]=useState("");
+    const [result,setResult]=useState<Prediction | null>(null);
+    const [error,setError]=useState("");
+    const [loading,setLoading]=useState(false);
 
     function handleChange(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>){
         setForm({...form,[e.target.name]:e.target.value});
 
     }
-    function handleSubmit(e:React.FormEvent){
+    async function handleSubmit(e:React.FormEvent){
         e.preventDefault();
+        setLoading(true);
+        setError("");
+        setResult(null);
 
         const payload={
             ...form,
@@ -37,7 +50,27 @@ export default function ObesityFormSimple(){
             FAF: Number(form.FAF),
             TUE: Number(form.TUE),
         };
-        setResult(JSON.stringify(payload,null,2));
+        try{
+            const response = await fetch("/api/obesity/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            });
+
+            const data= await response.json();
+            if(!response.ok){
+                setError(
+                    data.error??(Array.isArray(data.detail) ? data.detail[0]?.msg : data.detail) ?? "Erreur lors de la prédiction"
+                );
+            }else{
+                setResult(data);
+            }
+        }catch{
+            setError("Impossible de contacter le serveur");
+
+        }finally{
+            setLoading(false);
+        }
     }
 
     return (
@@ -45,10 +78,18 @@ export default function ObesityFormSimple(){
             <div className='mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm'>
                 <h1 className='mb-4 text-xl font-bold'>Formulaire ML</h1>
                 <form onSubmit={handleSubmit} className='space-y-3'>
+                    <div>
+                        <label className='mb-1 block text-sm font-medium'>Sexe
+                            <select name="Gender" value={form.Gender} onChange={handleChange} className='w-full rounded border p-2' required >
+                                <option value="Female">Femme</option>
+                                <option value="Male">Homme</option>
+                            </select>
+                        </label>
+                    </div>
 
                     <div>
                         <label className='mb-1 block text-sm font-medium'>Age</label>
-                        <input name="Age" value={form.Age} onChange={handleChange} min="1" placeholder='Age' type="number" className='w-full rounded border p-2' required/>
+                        <input name="Age" value={form.Age} onChange={handleChange} min="14" max="100" placeholder='Age' type="number" className='w-full rounded border p-2' required/>
                     </div>
 
                     <div>
@@ -160,8 +201,27 @@ export default function ObesityFormSimple(){
                             <option value="Walking">marche à pied</option>
                         </select>
                     </div>
-                    <button type="submit" className="rounded bg-black px-4 py-2 text-white">valider</button>
+                    <button type="submit" disabled={loading} className="rounded bg-black px-4 py-2 text-white disabled:opacity-50">{loading ? "Analyse ...":"Valider"}</button>
                 </form>
+                {error && <p className="mt-4 rounded bg-red-50 p-3 text-red-600">{error}</p>}
+                {result && (
+                    <div className='mt-6 space-y-3 rounded border border-slate-200 p-4'>
+                        <h2 className='text-lg font-bold'>Résultat</h2>
+                        <p>Prédiction : <strong>{result.predictionFr}</strong></p>
+                        <p>Confiance : {(result.confidence*100).toFixed(1)} %</p>
+                        <div className='space-y-1'>
+                            {result.probabilities.map((p)=>(
+                                <div key={p.label} className='flex justify-between text-sm'>
+                                    <span>{p.labelFr}</span>
+                                    <span>{(p.probability*100).toFixed(1)} %</span>
+                                </div>
+                            ))}
+                        </div>
+                        <p className='text-xs text-slate-500'>
+                            Modèle : {result.model.name}
+                        </p>
+                    </div>
+                )}
 
             </div>
         </div>
