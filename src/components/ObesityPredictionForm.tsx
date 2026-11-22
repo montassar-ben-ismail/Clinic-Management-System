@@ -101,7 +101,7 @@ export default function ObesityFormSimple(){
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">consommation fréquente d'aliment riche en calories</label>
+                        <label className="mb-1 block text-sm font-medium">consommation fréquente d&apos;aliment riche en calories</label>
                         <select name="FAVC" value={form.FAVC} onChange={handleChange} className='w-full rounded border p-2'>
                             <option value="yes">Yes</option>
                             <option value="no">No</option>
@@ -128,7 +128,7 @@ export default function ObesityFormSimple(){
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">consommation d'aliments entre les repas</label>
+                        <label className="mb-1 block text-sm font-medium">consommation d&apos;aliments entre les repas</label>
                         <select name="CAEC" value={form.CAEC} onChange={handleChange}  className="w-full rounded border p-2">
                             <option value="no">non</option>
                             <option value="Sometimes">parfois</option>
@@ -138,7 +138,7 @@ export default function ObesityFormSimple(){
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">consommation quotidienne de l'eau</label>
+                        <label className="mb-1 block text-sm font-medium">consommation quotidienne de l&apos;eau</label>
                             <select name="CH2O" value={form.CH2O} onChange={handleChange} className="w-full rounded border p-2">
                                 <option value="1">moins de 1 litre</option>
                                 <option value="2">entre 1 et 2 litres</option>
@@ -147,7 +147,7 @@ export default function ObesityFormSimple(){
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">fréquence de consommation d'alcool</label>
+                        <label className="mb-1 block text-sm font-medium">fréquence de consommation d&apos;alcool</label>
                         <select name="CALC" value={form.CALC} onChange={handleChange} className='w-full rounded border p-2'>
                             <option value="no">no</option>
                             <option value="Sometimes">parfois</option>
@@ -173,12 +173,12 @@ export default function ObesityFormSimple(){
                     </div>
 
                     <div>
-                        <label className="mb-1 block text-sm font-medium">fréquence d'activité physique</label>
+                        <label className="mb-1 block text-sm font-medium">fréquence d&apos;activité physique</label>
                         <select name="FAF" value={form.FAF} onChange={handleChange} className='w-full rounded border p-2'>
                             <option value="0">acune activité</option>
                             <option value="1">1 à 2 jours activité par semaine</option>
                             <option value="2">2 à 4 jours activité par semaine</option>
-                            <option value="3"> plus de 4 jours d'activité par semaine</option>
+                            <option value="3"> plus de 4 jours d&apos;activité par semaine</option>
                         </select>
                     </div>
 
