@@ -1,6 +1,10 @@
 "use client";
 import { FormEvent,useState } from "react";
 import { useRouter } from "next/navigation";
+import AuthShell from "@/components/ui/AuthShell";
+import Button from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
+import Alert from "@/components/ui/Alert";
 
 export default function ResetPasswordPage(){
     const router = useRouter();
@@ -48,43 +52,35 @@ export default function ResetPasswordPage(){
     }
 
     return (
-        <main className="flex min-h-screen items-center justify-center p-6">
-            <div className="w-full max-w-sm rounded-lg border p-6">
-                <h1 className="mb-6 text-2xl font-bold">Réinitialiser le mot de passe</h1>
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                    <label htmlFor="newPassword">Nouveau mot de passe</label>
-                    <input
-                        id="newPassword"
-                        type="password"
-                        value={newPassword}
-                        onChange={(e)=>setNewPassword(e.target.value)}
-                        className="rounded border p-2"
-                        minLength={8}
-                        required
-                    />
-                    <label htmlFor="confirmNewPassword">Confirmer le nouveau mot de passe</label>
-                    <input
-                        id="confirmNewPassword"
-                        type="password"
-                        value={confirmNewPassword}
-                        onChange={(e)=>setConfirmNewPassword(e.target.value)}
-                        className="rounded border p-2"
-                        minLength={8}
-                        required
-                    />
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="rounded bg-black p-2 text-white disabled:opacity-50"
-                    >
-                        { loading ? "Modification ..." : "Modifier le mot de passe" }
-                    </button>
-                </form>
-                { message && <p className="mt-4 text-sm text-green-600">{message}</p>}
-                { error && <p className="mt-4 text-sm text-red-600">{error}</p> }
-
-            </div>
-
-        </main>
+        <AuthShell
+            title="Nouveau mot de passe"
+            subtitle="Choisissez un mot de passe d'au moins 8 caractères."
+        >
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <Field
+                    id="newPassword"
+                    label="Nouveau mot de passe"
+                    type="password"
+                    value={newPassword}
+                    onChange={(e)=>setNewPassword(e.target.value)}
+                    minLength={8}
+                    required
+                />
+                <Field
+                    id="confirmNewPassword"
+                    label="Confirmer le nouveau mot de passe"
+                    type="password"
+                    value={confirmNewPassword}
+                    onChange={(e)=>setConfirmNewPassword(e.target.value)}
+                    minLength={8}
+                    required
+                />
+                { message && <Alert variant="success">{message}</Alert> }
+                { error && <Alert variant="error">{error}</Alert> }
+                <Button type="submit" fullWidth disabled={loading}>
+                    { loading ? "Modification ..." : "Modifier le mot de passe" }
+                </Button>
+            </form>
+        </AuthShell>
     );
 }

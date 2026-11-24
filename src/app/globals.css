@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  MonCabinet — Design System
+ *  Palette : teal médical (confiance, calme, propreté) + cyan
+ *  d'accent, neutres "slate" légèrement bleutés.
+ *  Les tokens sémantiques (surface, text, border…) changent
+ *  automatiquement en mode sombre.
+ * ─────────────────────────────────────────────────────────────
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* Surfaces */
+  --background: #f4f8f9;
+  --surface: #ffffff;
+  --surface-muted: #eef4f5;
+
+  /* Texte */
+  --foreground: #0f2530;
+  --muted: #5b7380;
+
+  /* Bordures & focus */
+  --border: #d9e5e8;
+  --ring: #14b8a6;
+
+  /* États */
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #b91c1c;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --success-text: #047857;
+
+  /* Ombres */
+  --shadow-card: 0 1px 2px rgb(15 37 48 / 0.04),
+    0 12px 32px -8px rgb(15 37 48 / 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #07161c;
+    --surface: #0e222b;
+    --surface-muted: #12303b;
+
+    --foreground: #e8f3f5;
+    --muted: #8fa9b4;
+
+    --border: #1d3a46;
+    --ring: #2dd4bf;
+
+    --danger-bg: #2a1215;
+    --danger-border: #5c1f26;
+    --danger-text: #fca5a5;
+    --success-bg: #0b2a22;
+    --success-border: #14532d;
+    --success-text: #6ee7b7;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4),
+      0 16px 40px -12px rgb(0 0 0 / 0.6);
   }
+}
+
+@theme inline {
+  /* Sémantiques (suivent le mode clair/sombre) */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger: var(--danger-text);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-success: var(--success-text);
+
+  --shadow-card: var(--shadow-card);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  /* Échelle de marque : teal médical */
+  --color-brand-50: #effcf9;
+  --color-brand-100: #d0f7ef;
+  --color-brand-200: #a3eee0;
+  --color-brand-300: #6addcb;
+  --color-brand-400: #34c5b4;
+  --color-brand-500: #14a89a;
+  --color-brand-600: #0d8a80;
+  --color-brand-700: #0f6e68;
+  --color-brand-800: #115856;
+  --color-brand-900: #124947;
+
+  /* Accent : cyan frais */
+  --color-accent-400: #38bdf8;
+  --color-accent-500: #0ea5e9;
+
+  /* Rayons */
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Fond décoratif doux utilisé par les pages d'authentification */
+.bg-aurora {
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(20 168 154 / 0.18), transparent 60%),
+    radial-gradient(50rem 30rem at 110% 10%, rgb(14 165 233 / 0.15), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 120%, rgb(20 168 154 / 0.12), transparent 60%);
+}
+
+/* Dégradé de marque (logo, boutons principaux) */
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-brand-500), var(--color-accent-500));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Graphiques : une couleur = toujours la même mesure (validées avec le script dataviz) */
+.viz-root {
+  --viz-collected: #0d9488;
+  --viz-invoiced: #eb6834;
+  --viz-grid: #e1e0d9;
+  --viz-axis: #c3c2b7;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    --viz-collected: #22a699;
+    --viz-invoiced: #e0703f;
+    --viz-grid: #2c2c2a;
+    --viz-axis: #383835;
+  }
 }

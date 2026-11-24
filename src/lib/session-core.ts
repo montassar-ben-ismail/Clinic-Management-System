@@ -12,12 +12,16 @@ export const SESSION_DURATION_SECONDS=60 * 60 * 24 * 7;
 const secret=process.env.SESSION_SECRET;
 if(!secret){
     throw new Error("SESSION_SECRET est manquant dans le fichier .env");
-} 
+}
 //jose veut la clé sous forme de suite d'octets,pas de texte
 const key = new TextEncoder().encode(secret);
-//ce que contiendra notre JWT : seulement id utilisateur
+//ce que contiendra notre JWT :
+//- userId : l'identifiant de l'utilisateur
+//- sv     : "session version" ; si elle ne correspond plus a celle en base,
+//           le jwt est refusé (déconnexion de tous les appareils)
 export type SessionPayLoad={
     userId:string;
+    sv:number;
 };
 
 //fabriquer un jwt a partir de l'identifiant d'un utilisateur
@@ -31,13 +35,17 @@ export async function createSessionToken(payload:SessionPayLoad){
 
 //verifier un jwt reçu . renvoi le contenu s'il est valide
 //ou null s'il est absent,falsifié ou expiré
-export async function verifySessionToken(token:string|undefined){
+export async function verifySessionToken(token:string|undefined):Promise<SessionPayLoad|null>{
     if(!token){
         return null
     }
     try{
         const { payload } = await jwtVerify(token,key,{algorithms:["HS256"]});
-        return payload as SessionPayLoad;
+        //un ancien jwt (sans "sv") est refusé : l'utilisateur devra se reconnecter
+        if(typeof payload.userId !== "string" || typeof payload.sv !== "number"){
+            return null;
+        }
+        return { userId: payload.userId, sv: payload.sv };
     }catch{
         //signature incorrecte ou jwt expiré: on refuse
         return null;

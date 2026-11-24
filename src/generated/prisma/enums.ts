@@ -10,8 +10,136 @@
 */
 
 export const Role = {
-  USER: 'USER',
-  ADMIN: 'ADMIN'
+  ADMIN: 'ADMIN',
+  PRACTITIONER: 'PRACTITIONER',
+  SECRETARY: 'SECRETARY'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const Sex = {
+  FEMALE: 'FEMALE',
+  MALE: 'MALE',
+  OTHER: 'OTHER'
+} as const
+
+export type Sex = (typeof Sex)[keyof typeof Sex]
+
+
+export const ConsentChannel = {
+  EMAIL: 'EMAIL',
+  SMS: 'SMS',
+  PHONE: 'PHONE',
+  POST: 'POST'
+} as const
+
+export type ConsentChannel = (typeof ConsentChannel)[keyof typeof ConsentChannel]
+
+
+export const ConsentMethod = {
+  ORAL: 'ORAL',
+  WRITTEN: 'WRITTEN',
+  ELECTRONIC: 'ELECTRONIC'
+} as const
+
+export type ConsentMethod = (typeof ConsentMethod)[keyof typeof ConsentMethod]
+
+
+export const DocumentCategory = {
+  ADMINISTRATIVE: 'ADMINISTRATIVE',
+  MEDICAL: 'MEDICAL'
+} as const
+
+export type DocumentCategory = (typeof DocumentCategory)[keyof typeof DocumentCategory]
+
+
+export const TimeOffKind = {
+  LEAVE: 'LEAVE',
+  HOLIDAY: 'HOLIDAY'
+} as const
+
+export type TimeOffKind = (typeof TimeOffKind)[keyof typeof TimeOffKind]
+
+
+export const AppointmentStatus = {
+  REQUESTED: 'REQUESTED',
+  CONFIRMED: 'CONFIRMED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  NO_SHOW: 'NO_SHOW'
+} as const
+
+export type AppointmentStatus = (typeof AppointmentStatus)[keyof typeof AppointmentStatus]
+
+
+export const WaitlistStatus = {
+  WAITING: 'WAITING',
+  OFFERED: 'OFFERED',
+  BOOKED: 'BOOKED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WaitlistStatus = (typeof WaitlistStatus)[keyof typeof WaitlistStatus]
+
+
+export const RecurrenceUnit = {
+  WEEK: 'WEEK',
+  MONTH: 'MONTH'
+} as const
+
+export type RecurrenceUnit = (typeof RecurrenceUnit)[keyof typeof RecurrenceUnit]
+
+
+export const ConsultationStatus = {
+  DRAFT: 'DRAFT',
+  SIGNED: 'SIGNED'
+} as const
+
+export type ConsultationStatus = (typeof ConsultationStatus)[keyof typeof ConsultationStatus]
+
+
+export const PaymentMethod = {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CHEQUE: 'CHEQUE',
+  OTHER: 'OTHER'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const InvoiceKind = {
+  PROFORMA: 'PROFORMA',
+  INVOICE: 'INVOICE'
+} as const
+
+export type InvoiceKind = (typeof InvoiceKind)[keyof typeof InvoiceKind]
+
+
+export const DocumentStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  CANCELLED: 'CANCELLED',
+  CONVERTED: 'CONVERTED'
+} as const
+
+export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]
+
+
+export const PaymentKind = {
+  PAYMENT: 'PAYMENT',
+  REFUND: 'REFUND'
+} as const
+
+export type PaymentKind = (typeof PaymentKind)[keyof typeof PaymentKind]
+
+
+export const CounterKind = {
+  PROFORMA: 'PROFORMA',
+  INVOICE: 'INVOICE',
+  RECEIPT: 'RECEIPT'
+} as const
+
+export type CounterKind = (typeof CounterKind)[keyof typeof CounterKind]

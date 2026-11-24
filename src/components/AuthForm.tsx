@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import AuthShell from "@/components/ui/AuthShell";
+import Button from "@/components/ui/Button";
+import { Field, SelectField } from "@/components/ui/Field";
+import Alert from "@/components/ui/Alert";
 
 //le composant recoit une propriété "mode" : "login" ou "register"
 type AuthFormProps={
@@ -17,7 +21,7 @@ export default function AuthForm({mode}:AuthFormProps){
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
     const [confirmPassword,setConfirmPassword] = useState("");
-    const [role,setRole]=useState< "USER" | "ADMIN" >("USER");
+    const [role,setRole]=useState< "ADMIN" | "PRACTITIONER" | "SECRETARY" >("SECRETARY");
 
     //le message d'erreur a afficher (vide = aucune erreur)
     const [error , setError] = useState("");
@@ -26,8 +30,8 @@ export default function AuthForm({mode}:AuthFormProps){
     const [loading,setLoading] = useState(false);
     const isRegister = mode ==="register";
 
-    //s'exécute quand on clique sur le boutton du formulaire 
-    async function handleSubmit(event: React.FormEvent<HTMLFormElement>){   
+    //s'exécute quand on clique sur le boutton du formulaire
+    async function handleSubmit(event: React.FormEvent<HTMLFormElement>){
         event.preventDefault();//empeche le rechargement de la page
         setError("");
         setLoading(true);
@@ -58,35 +62,45 @@ export default function AuthForm({mode}:AuthFormProps){
         }finally{
             setLoading(false);//on réactive le boutton dans tous les cas
         }
-    
+
     }
     return(
-        <form onSubmit={handleSubmit} className="mx-auto mt-16 flex w-full max-w-sm flex-col gap-4 rounded-lg border p-6">
-        <h1 className="text-2xl font-bold">{isRegister?"Créer un compte":"Se connecter"}</h1>
-        {/* Le champ nom n'apparait qu'a linscription*/ }
-        {isRegister&&(<input type="text" placeholder="Nom" value={name} onChange={(e)=>setName(e.target.value)} className="rounded border p-2" required></input>)}
-        <input type="email" placeholder="exemple@email.com" value={email} onChange={(e)=>setEmail(e.target.value)} className="rounded border p-2" required></input>
-        <input type="password" placeholder="mot de passe" value={password} onChange={(e)=>setPassword(e.target.value)} className="rounded border p-2"></input>
-        {isRegister && (<input type="password" placeholder="confirmer le mot de passe" value={confirmPassword} onChange={(e)=> setConfirmPassword(e.target.value)} className="rounded border p-2" required></input>)}
-        {isRegister && (
-            <select
-                value={role}
-                onChange={(e)=>setRole(e.target.value as "USER" | "ADMIN")}
-                className="rounded border p-2"
-            >
-                <option value="USER">Utilisateur</option>
-                <option value="ADMIN">Administrateur</option>
-            </select>
-        )}
-        {/*le message d'erreur n'apparait que s'il y en a un */}
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button type="submit" disabled={loading} className="rounded bg-black p-2 text-white disabled:opacity-50">{loading ? "Envoi...":isRegister ? "S'inscrire" : "Se connecter"}</button>
-        {!isRegister && 
-            <Link 
-                href="/forgot-password"
-                className="text-center text-sm text-blue-600 hover:underline"
-            >mot de passe oblié?
-            </Link>}
-        </form>
+        <AuthShell
+            title={isRegister ? "Créer un compte" : "Bon retour parmi nous"}
+            subtitle={isRegister ? "Ajoutez un nouveau membre à l'équipe." : "Connectez-vous pour accéder à votre espace."}
+        >
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {/* Le champ nom n'apparait qu'a linscription*/ }
+                {isRegister && (<Field id="name" label="Nom" type="text" placeholder="Nom complet" value={name} onChange={(e)=>setName(e.target.value)} required />)}
+                <Field id="email" label="Adresse email" type="email" placeholder="exemple@email.com" value={email} onChange={(e)=>setEmail(e.target.value)} required />
+                <Field id="password" label="Mot de passe" type="password" placeholder="••••••••" value={password} onChange={(e)=>setPassword(e.target.value)} required />
+                {isRegister && (<Field id="confirmPassword" label="Confirmer le mot de passe" type="password" placeholder="••••••••" value={confirmPassword} onChange={(e)=> setConfirmPassword(e.target.value)} required />)}
+                {isRegister && (
+                    <SelectField
+                        id="role"
+                        label="Rôle"
+                        value={role}
+                        onChange={(e)=>setRole(e.target.value as "ADMIN" | "PRACTITIONER" | "SECRETARY")}
+                    >
+                        <option value="SECRETARY">Secrétaire</option>
+                        <option value="PRACTITIONER">Praticien</option>
+                        <option value="ADMIN">Administrateur</option>
+                    </SelectField>
+                )}
+                {/*le message d'erreur n'apparait que s'il y en a un */}
+                {error && <Alert variant="error">{error}</Alert>}
+                <Button type="submit" fullWidth disabled={loading}>
+                    {loading ? "Envoi..." : isRegister ? "S'inscrire" : "Se connecter"}
+                </Button>
+                {!isRegister && (
+                    <Link
+                        href="/forgot-password"
+                        className="text-center text-sm font-medium text-brand-600 hover:underline"
+                    >
+                        Mot de passe oublié ?
+                    </Link>
+                )}
+            </form>
+        </AuthShell>
     );
 }

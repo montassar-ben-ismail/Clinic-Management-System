@@ -18,12 +18,122 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model Clinic
+ * 
+ */
+export type Clinic = Prisma.ClinicModel
+/**
+ * Model Patient
+ * 
+ */
+export type Patient = Prisma.PatientModel
+/**
+ * Model ConsentRecord
+ * 
+ */
+export type ConsentRecord = Prisma.ConsentRecordModel
+/**
+ * Model PatientDocument
+ * 
+ */
+export type PatientDocument = Prisma.PatientDocumentModel
+/**
  * Model User
  * 
  */
 export type User = Prisma.UserModel
 /**
+ * Model Membership
+ * 
+ */
+export type Membership = Prisma.MembershipModel
+/**
+ * Model Invitation
+ * 
+ */
+export type Invitation = Prisma.InvitationModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
  * Model PasswordResetCode
  * 
  */
 export type PasswordResetCode = Prisma.PasswordResetCodeModel
+/**
+ * Model ConsultationType
+ * 
+ */
+export type ConsultationType = Prisma.ConsultationTypeModel
+/**
+ * Model WorkingHours
+ * 
+ */
+export type WorkingHours = Prisma.WorkingHoursModel
+/**
+ * Model TimeOff
+ * 
+ */
+export type TimeOff = Prisma.TimeOffModel
+/**
+ * Model Appointment
+ * 
+ */
+export type Appointment = Prisma.AppointmentModel
+/**
+ * Model PublicBookingRequest
+ * 
+ */
+export type PublicBookingRequest = Prisma.PublicBookingRequestModel
+/**
+ * Model WaitlistEntry
+ * 
+ */
+export type WaitlistEntry = Prisma.WaitlistEntryModel
+/**
+ * Model AppointmentSeries
+ * 
+ */
+export type AppointmentSeries = Prisma.AppointmentSeriesModel
+/**
+ * Model Consultation
+ * 
+ */
+export type Consultation = Prisma.ConsultationModel
+/**
+ * Model ConsultationAddendum
+ * 
+ */
+export type ConsultationAddendum = Prisma.ConsultationAddendumModel
+/**
+ * Model ConsultationTemplate
+ * 
+ */
+export type ConsultationTemplate = Prisma.ConsultationTemplateModel
+/**
+ * Model Service
+ * 
+ */
+export type Service = Prisma.ServiceModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model InvoiceLine
+ * 
+ */
+export type InvoiceLine = Prisma.InvoiceLineModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model DocumentCounter
+ * 
+ */
+export type DocumentCounter = Prisma.DocumentCounterModel

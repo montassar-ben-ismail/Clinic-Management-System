@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
 import { createSession } from "@/lib/session";
+import { logAudit } from "@/lib/audit";
 
 //execute quand on envoie une requete POST a api/auth/login
 export async function POST(request:Request){
@@ -27,6 +28,11 @@ export async function POST(request:Request){
 
     //meme message dans les deux cas(email inconnu ou mauvais mot de passe )
     if(!user || !passwordOk){
+    //on journalise l'échec seulement si le compte existe (pas d'email arbitraire
+    //dans le journal) ; la réponse reste identique pour ne rien révéler
+    if(user){
+        await logAudit({action:"auth.login_failed",actor:{id:user.id,email:user.email}});
+    }
     //ainsi un pirate ne peut pas devenir quels emails ont un compte
     //401 = "non autorisé"
     return NextResponse.json(
@@ -35,7 +41,8 @@ export async function POST(request:Request){
     );
     }
     //4.tous est bon: on crée la session (JWT dans le cookie)
-    await createSession(user.id);
+    await createSession(user);
+    await logAudit({action:"auth.login",actor:{id:user.id,email:user.email}});
 
     //on revoie les infos publiques , jamais le passwordHach
     return NextResponse.json({

@@ -1,6 +1,11 @@
 "use client";
 import { FormEvent,useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import AuthShell from "@/components/ui/AuthShell";
+import Button from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
+import Alert from "@/components/ui/Alert";
 
 export default function ForgotPasswordPage(){
     const router = useRouter();
@@ -75,73 +80,64 @@ export default function ForgotPasswordPage(){
 
 
     return(
-        <main className="flex min-h-screen items-center justify-center p-6">
-            <div className="w-full max-w-sm rounded-lg border p-6">
-                <h1 className="mb-6 text-2xl font-bold">
-                    Mot de passe oublié
-                </h1>
-                { !codeSent ? (
-                    //si codeSent est false en affiche que le formulaire pour ajouter adresse pour recevoir le code 
-                    <form onSubmit={handleSendCode} className="flex flex-col gap-4">
-                        <label htmlFor="email"> Votre adresse email</label>
-                        <input 
-                            id="email"
-                            type="email"
-                            placeholder="exemple@email.com"
-                            value={email}
-                            onChange={(e)=>setEmail(e.target.value)}
-                            className="rounded border p-2"
-                            required
-                        />    
-                        <button
-                            type="submit"
-                            disabled={loading}
-                            className="rounded bg-black p-2 text-white disabled:opacity-50"        
-                        >{loading? "Envoi ...":"Envoyer le code à cet email"}</button>                    
-                    </form>):(
-                        //si codeSent est true donc il faut afficher le formulaire pour taper le code recu sur email
-                        <form
-                            onSubmit={handleVerifyCode}
-                            className="flex flex-col gap-4"
-                        >
-                            <p className="text-sm text-green-600">{message}</p>
-                            <label htmlFor="code">Entrer le code reçu par email</label>
-                            <input
-                                id="code"
-                                type="text"
-                                inputMode="numeric"
-                                maxLength={6}
-                                placeholder="Exemlpe : 123456"
-                                value={code}
-                                onChange={(e)=>setCode(e.target.value.replace(/\D/g, ""))}
-                                className="rounded border p-2 text-center tracking-widest"
-                                required
-                            />
-                            <button
-                                type="submit"
-                                disabled={loading || code.length != 6}
-                                className="rounded bg-black p-2 text-white disabled:opacity-50"
-                            >{loading?"Vérification ...":"vérifier le code"}</button>
-                            <button
-                                type="button"
-                                onClick={()=>{
-                                    setCodeSent(false);
-                                    setCode("");
-                                    setMessage("");
-                                    setError("");
-                                }}
-                                className="text-sm text-blue-600 hover:underline"
-                            >modifier l'adresse email</button>
-
-                        </form>
-                    )
-                }
-                {error && (
-                    <p className="mt-4 text-sm text-red-600">{error}</p>
-                )}
-
-            </div>
-
-        </main>
+        <AuthShell
+            title="Mot de passe oublié"
+            subtitle={codeSent ? "Saisissez le code à 6 chiffres reçu par email." : "Nous vous enverrons un code de vérification."}
+        >
+            { !codeSent ? (
+                //si codeSent est false en affiche que le formulaire pour ajouter adresse pour recevoir le code
+                <form onSubmit={handleSendCode} className="flex flex-col gap-4">
+                    <Field
+                        id="email"
+                        label="Votre adresse email"
+                        type="email"
+                        placeholder="exemple@email.com"
+                        value={email}
+                        onChange={(e)=>setEmail(e.target.value)}
+                        required
+                    />
+                    <Button type="submit" fullWidth disabled={loading}>
+                        {loading ? "Envoi ..." : "Envoyer le code"}
+                    </Button>
+                </form>
+            ) : (
+                //si codeSent est true donc il faut afficher le formulaire pour taper le code recu sur email
+                <form onSubmit={handleVerifyCode} className="flex flex-col gap-4">
+                    {message && <Alert variant="success">{message}</Alert>}
+                    <Field
+                        id="code"
+                        label="Code reçu par email"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        placeholder="123456"
+                        value={code}
+                        onChange={(e)=>setCode(e.target.value.replace(/\D/g, ""))}
+                        className="text-center text-lg font-semibold tracking-[0.5em]"
+                        required
+                    />
+                    <Button type="submit" fullWidth disabled={loading || code.length != 6}>
+                        {loading ? "Vérification ..." : "Vérifier le code"}
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        onClick={()=>{
+                            setCodeSent(false);
+                            setCode("");
+                            setMessage("");
+                            setError("");
+                        }}
+                    >
+                        Modifier l&apos;adresse email
+                    </Button>
+                </form>
+            )}
+            {error && (
+                <div className="mt-4"><Alert variant="error">{error}</Alert></div>
+            )}
+            <Link href="/login" className="mt-6 block text-center text-sm font-medium text-muted hover:text-brand-600">
+                ← Retour à la connexion
+            </Link>
+        </AuthShell>
     )
 }
