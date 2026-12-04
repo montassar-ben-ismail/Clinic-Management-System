@@ -83,7 +83,15 @@ export default function AuthForm({mode}:AuthFormProps){
 
         //succées : le cookie est deja posé par le serveur
         //on va sur le dashboard
-        router.push("/dashboard");
+        if (data.user.role === "ADMIN") {
+
+            router.push("/dashboard");
+
+        } else {
+
+            router.push("/dashboard-user");
+            
+        }
         router.refresh();
         }catch{
             setError("Impossible de contacter le serveur");
@@ -130,7 +138,13 @@ export default function AuthForm({mode}:AuthFormProps){
                 setError(data.error??"Code TOTP incorrect");
                 return;
             }
-            router.push("/dashboard");
+            if(data.user.role==="ADMIN"){
+                //redirection vers dashboard admin
+                router.push("/dashboard");
+            }else{
+                //redirection vers dashboard user
+                router.push("/dashboard-user")
+            }
             router.refresh();
         }catch{
             setError("Impossible de contacter le serveur");
