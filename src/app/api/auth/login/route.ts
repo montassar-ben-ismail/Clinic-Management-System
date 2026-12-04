@@ -63,7 +63,12 @@ export async function POST(request:Request){
     //on revoie les infos publiques , jamais le passwordHach
     return NextResponse.json({
         mfaRequired:false,
-        user : {id : user.id , name : user.name , email : user.email,role:user.role },
+        user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+    },
     });
 
 }

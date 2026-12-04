@@ -56,7 +56,13 @@ export async function POST(request:Request){
     await deleteMfaPendingSession();
     await createSession(user.id);
     return NextResponse.json({
-        success:true
+        success:true,
+        user:{
+            id:user.id,
+            name:user.name,
+            email:user.email,
+            role:user.role
+        }
     });
 
 
