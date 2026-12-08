@@ -6,24 +6,228 @@ datasource db {
     provider = "postgresql"
 }
 enum Role {
-    USER
     ADMIN
+    PRACTITIONER
+    SECRETARY
+}
+enum Sex {
+    FEMALE
+    MALE
+    OTHER
+}
+model Clinic {
+    id String @id @default(cuid())
+    name String
+    address String
+    phone String
+    specialty String
+    //fuseau horaire du cabinet : les horaires de travail sont des heures LOCALES
+    timezone String @default("Europe/Paris")
+    //réservation en ligne : DÉSACTIVÉE par défaut (l'administrateur l'active)
+    slug String? @unique
+    publicBookingEnabled Boolean @default(false)
+    bookingMinNoticeHours Int @default(24)
+    bookingHorizonDays Int @default(60)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    memberships Membership[]
+    invitations Invitation[]
+    patients Patient[]
+    consultationTypes ConsultationType[]
+    publicBookings PublicBookingRequest[]
+    waitlist WaitlistEntry[]
+    appointmentSeries AppointmentSeries[]
+    consultations Consultation[]
+    consultationTemplates ConsultationTemplate[]
+    //facturation : informations légales imprimées sur les documents + moyens de paiement acceptés
+    taxId String?
+    invoiceFooter String?
+    enabledPaymentMethods PaymentMethod[] @default([CASH, CARD, BANK_TRANSFER, CHEQUE])
+    services Service[]
+    invoices Invoice[]
+    payments Payment[]
+    documentCounters DocumentCounter[]
+    workingHours WorkingHours[]
+    timeOffs TimeOff[]
+    appointments Appointment[]
+}
+//dossier administratif d'un patient. Toujours rattaché à UN cabinet :
+//chaque requête filtre sur le cabinet actif de l'utilisateur (isolation).
+//Données de santé au sens du RGPD : on ne stocke que le strict nécessaire
+//(pas de numéro de sécurité sociale, pas de contenu médical ici).
+model Patient {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+    //identité
+    firstName String
+    lastName String
+    birthDate DateTime? @db.Date
+    sex Sex?
+
+    //contact
+    email String?
+    phone String?
+    //clé de comparaison du téléphone (9 derniers chiffres) pour détecter les doublons
+    phoneKey String?
+    address String?
+    postalCode String?
+    city String?
+
+    //personne à prévenir en cas d'urgence
+    emergencyContactName String?
+    emergencyContactPhone String?
+    emergencyContactRelation String?
+
+    //organisation
+    tags String[] @default([])
+    //notes ADMINISTRATIVES uniquement (jamais d'information médicale)
+    notes String?
+
+    //archivage logique : on ne supprime pas, on masque
+    archivedAt DateTime?
+    //anonymisation : irréversible, les données d'identité sont effacées
+    anonymizedAt DateTime?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    consents ConsentRecord[]
+    documents PatientDocument[]
+    appointments Appointment[]
+    waitlistEntries WaitlistEntry[]
+    consultations Consultation[]
+    invoices Invoice[]
+
+    @@index([clinicId, lastName])
+    @@index([clinicId, email])
+    @@index([clinicId, phoneKey])
+}
+
+enum ConsentChannel {
+    EMAIL
+    SMS
+    PHONE
+    POST
+}
+enum ConsentMethod {
+    ORAL
+    WRITTEN
+    ELECTRONIC
+}
+//consentement de communication. HISTORIQUE en ajout seul : on n'écrase jamais,
+//chaque accord ou retrait ajoute une ligne (preuve : quand, comment, par qui).
+//L'état actuel d'un canal = la ligne la plus récente de ce canal.
+model ConsentRecord {
+    id String @id @default(cuid())
+    clinicId String
+    patientId String
+    patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+    channel ConsentChannel
+    granted Boolean
+    method ConsentMethod
+    recordedAt DateTime @default(now())
+    recordedById String?
+
+    @@index([patientId, channel, recordedAt])
+    @@index([clinicId])
+}
+
+enum DocumentCategory {
+    ADMINISTRATIVE
+    MEDICAL
+}
+//document ou résultat rattaché à un patient. Le contenu est CHIFFRÉ
+//(AES-256-GCM) avant d'être stocké ; il n'existe aucune URL publique :
+//le téléchargement passe uniquement par une route qui vérifie les droits.
+model PatientDocument {
+    id String @id @default(cuid())
+    clinicId String
+    patientId String
+    patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+    category DocumentCategory
+    fileName String
+    mimeType String
+    size Int
+    //iv (12 octets) + tag d'authentification (16 octets) + contenu chiffré
+    data Bytes
+    uploadedById String?
+    createdAt DateTime @default(now())
+
+    @@index([patientId, createdAt])
+    @@index([clinicId])
 }
 model User {
     id String @id @default(cuid())
     email String @unique
     name String?
     passwordHash String
-    role Role @default(USER)
+    //incrémenté pour invalider toutes les sessions (JWT) déjà émises
+    sessionVersion Int @default(0)
 
+    //double authentification (TOTP)
     lastLoginAt DateTime?
     lastMfaVerifiedAt DateTime?
-
     totpSecret String?
     totpPendingSecret String?
+    //codes de secours (hachés)
     recoveryCodeHash String[] @default([])
-
     createdAt DateTime @default(now())
+    memberships Membership[]
+    invitationsSent Invitation[]
+    workingHours WorkingHours[]
+    timeOffs TimeOff[]
+    appointments Appointment[]
+}
+//un compte peut appartenir à plusieurs cabinets, avec un rôle PAR cabinet
+model Membership {
+    id String @id @default(cuid())
+    role Role
+    //ce praticien apparaît-il sur la page publique de réservation ?
+    acceptsOnlineBooking Boolean @default(false)
+    createdAt DateTime @default(now())
+    userId String
+    user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+    @@unique([userId, clinicId])
+    @@index([clinicId])
+}
+model Invitation {
+    id String @id @default(cuid())
+    email String
+    role Role
+    //seul le hash (sha256) du jeton est stocké, jamais le jeton lui-même
+    tokenHash String @unique
+    expiresAt DateTime
+    acceptedAt DateTime?
+    createdAt DateTime @default(now())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    invitedById String
+    invitedBy User @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+
+    @@index([clinicId])
+    @@index([email])
+}
+//journal d'audit : on n'y fait qu'AJOUTER des lignes (jamais de modification
+//ni de suppression par l'application). Volontairement SANS clés étrangères :
+//les traces doivent survivre à la suppression d'un utilisateur ou d'un cabinet.
+model AuditLog {
+    id String @id @default(cuid())
+    createdAt DateTime @default(now())
+    action String
+    actorId String?
+    actorEmail String?
+    clinicId String?
+    targetType String?
+    targetId String?
+    //détails non sensibles (jamais de mot de passe, jeton ou code)
+    metadata Json?
+
+    @@index([clinicId, createdAt])
+    @@index([actorId])
 }
 
 
@@ -34,4 +238,408 @@ model PasswordResetCode{
     expireAt DateTime
     verifiedAt DateTime?
     createdAt DateTime @default(now())
+}
+
+/* ───────────── Agenda ───────────── */
+
+//type de consultation : durée et tarif proposés à la réservation
+model ConsultationType {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    name String
+    durationMinutes Int
+    //prix en plus petite unité de la devise : MILLIMES (1 TND = 1000), entiers : jamais d'arrondi flottant
+    priceMinor Int
+    //désactiver plutôt que supprimer : les anciens rendez-vous gardent leur historique
+    active Boolean @default(true)
+    //proposé aux patients sur la page publique ?
+    publicBookable Boolean @default(false)
+    createdAt DateTime @default(now())
+    appointments Appointment[]
+
+    @@index([clinicId])
+}
+
+//plage de travail d'un praticien un jour de la semaine, en HEURE LOCALE du cabinet.
+//Plusieurs plages le même jour sont possibles : l'espace entre deux plages = la pause.
+model WorkingHours {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    practitionerId String
+    practitioner User @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+    //1 = lundi … 7 = dimanche (ISO)
+    weekday Int
+    //minutes depuis minuit (ex. 9h30 = 570)
+    startMinute Int
+    endMinute Int
+
+    @@index([practitionerId, weekday])
+    @@index([clinicId])
+}
+
+enum TimeOffKind {
+    LEAVE
+    HOLIDAY
+}
+//congé d'un praticien, ou jour férié / fermeture de TOUT le cabinet (practitionerId vide)
+model TimeOff {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    practitionerId String?
+    practitioner User? @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+    kind TimeOffKind
+    //instants UTC ; périodes de journées entières dans le fuseau du cabinet
+    startsAt DateTime
+    endsAt DateTime
+    label String?
+    createdAt DateTime @default(now())
+
+    @@index([clinicId, startsAt])
+    @@index([practitionerId])
+}
+
+enum AppointmentStatus {
+    REQUESTED
+    CONFIRMED
+    COMPLETED
+    CANCELLED
+    NO_SHOW
+}
+//rendez-vous. Stocké en instants UTC. REQUESTED, CONFIRMED et COMPLETED occupent
+//le créneau ; CANCELLED et NO_SHOW le libèrent. Un praticien ne peut pas avoir deux
+//rendez-vous qui se chevauchent : garanti par une contrainte PostgreSQL (voir la migration).
+model Appointment {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    patientId String
+    patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+    practitionerId String
+    practitioner User @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+    consultationTypeId String?
+    consultationType ConsultationType? @relation(fields: [consultationTypeId], references: [id], onDelete: SetNull)
+    //copie du nom et du prix au moment de la réservation (l'historique ne bouge pas si le tarif change)
+    typeName String
+    priceMinor Int
+    startsAt DateTime
+    endsAt DateTime
+    status AppointmentStatus @default(CONFIRMED)
+    //note ADMINISTRATIVE courte (jamais d'information médicale)
+    notes String?
+    //série de rendez-vous récurrents (vide pour un rendez-vous isolé)
+    seriesId String?
+    series AppointmentSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+    //créé depuis la page publique (l'équipe doit le confirmer)
+    bookedOnline Boolean @default(false)
+    createdById String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([clinicId, startsAt])
+    @@index([practitionerId, startsAt])
+    @@index([patientId, startsAt])
+    @@index([seriesId])
+}
+
+/* ───────────── Réservation en ligne, liste d'attente, récurrence ───────────── */
+
+//demande de rendez-vous faite depuis la page PUBLIQUE, en attente de confirmation par email.
+//Elle contient des données personnelles : durée de vie courte (30 min), supprimée ensuite.
+//Aucun rendez-vous ni dossier patient n'existe tant que l'email n'est pas confirmé.
+model PublicBookingRequest {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    practitionerId String
+    consultationTypeId String
+    startsAt DateTime
+    firstName String
+    lastName String
+    email String
+    phone String?
+    birthDate DateTime? @db.Date
+    //case facultative : accepte les rappels par email
+    emailReminderConsent Boolean @default(false)
+    //seul le hash du jeton est stocké
+    tokenHash String @unique
+    expiresAt DateTime
+    confirmedAt DateTime?
+    createdAt DateTime @default(now())
+
+    @@index([clinicId, createdAt])
+    @@index([email, createdAt])
+}
+
+enum WaitlistStatus {
+    WAITING
+    OFFERED
+    BOOKED
+    CANCELLED
+}
+//patient en attente d'un créneau plus tôt
+model WaitlistEntry {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    patientId String
+    patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+    consultationTypeId String
+    //vide = n'importe quel praticien
+    practitionerId String?
+    //fenêtre de dates souhaitée (dates calendaires, heure locale du cabinet)
+    dateFrom DateTime @db.Date
+    dateTo DateTime @db.Date
+    status WaitlistStatus @default(WAITING)
+    notes String?
+    offeredAt DateTime?
+    createdAt DateTime @default(now())
+
+    @@index([clinicId, status])
+    @@index([patientId])
+}
+
+enum RecurrenceUnit {
+    WEEK
+    MONTH
+}
+//série de rendez-vous récurrents (toutes les N semaines ou tous les N mois)
+model AppointmentSeries {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    patientId String
+    practitionerId String
+    consultationTypeId String
+    unit RecurrenceUnit
+    interval Int
+    occurrences Int
+    createdById String?
+    createdAt DateTime @default(now())
+    appointments Appointment[]
+
+    @@index([clinicId])
+}
+
+/* ───────────── Consultations (dossier médical) ───────────── */
+
+enum ConsultationStatus {
+    DRAFT
+    SIGNED
+}
+//Compte rendu de consultation. TOUT le contenu clinique (motif, observations, actes,
+//plan de suivi, constantes) est dans "content", CHIFFRÉ (AES-256-GCM) : rien de médical
+//n'apparaît en clair en base ni dans les sauvegardes. Seules les métadonnées sont lisibles.
+//Une fois SIGNÉE, la ligne est immuable (trigger PostgreSQL, voir la migration) ;
+//les corrections passent par des addenda.
+model Consultation {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    patientId String
+    patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+    //un seul compte rendu par rendez-vous (sans clé étrangère : la ligne signée ne doit jamais être modifiée par une cascade)
+    appointmentId String? @unique
+    //praticien auteur (seul à pouvoir modifier le brouillon et signer)
+    authorId String
+    status ConsultationStatus @default(DRAFT)
+    //iv + tag + contenu chiffré
+    content Bytes
+    signedAt DateTime?
+    //signature HMAC-SHA256 du contenu : détecte toute altération après coup
+    signature String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    addenda ConsultationAddendum[]
+
+    @@index([patientId, createdAt])
+    @@index([clinicId, authorId, status])
+}
+
+//complément ajouté APRÈS signature (jamais de modification de l'original). Immuable.
+model ConsultationAddendum {
+    id String @id @default(cuid())
+    consultationId String
+    consultation Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+    clinicId String
+    authorId String
+    //texte chiffré
+    content Bytes
+    createdAt DateTime @default(now())
+
+    @@index([consultationId, createdAt])
+}
+
+//modèle de compte rendu propre à un cabinet (structure SEULEMENT : titres, actes et champs
+//suggérés). Ne contient jamais de donnée de patient, donc stocké en clair.
+model ConsultationTemplate {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    name String
+    specialty String?
+    //trame proposée pour les observations / le plan de suivi
+    observations String @default("")
+    followUp String @default("")
+    services String[] @default([])
+    //libellés de champs spécifiques à pré-créer (valeurs vides)
+    customFields String[] @default([])
+    active Boolean @default(true)
+    createdById String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([clinicId])
+}
+
+/* ───────────── Facturation et paiements ───────────── */
+
+//Tous les montants sont des ENTIERS en MILLIMES (1 TND = 1000 millimes) : aucun flottant.
+//Les totaux sont calculés par le SERVEUR et vérifiés par la base ; ils ne viennent jamais du client.
+
+enum PaymentMethod {
+    CASH
+    CARD
+    BANK_TRANSFER
+    CHEQUE
+    OTHER
+}
+enum InvoiceKind {
+    PROFORMA
+    INVOICE
+}
+//DRAFT = modifiable · ISSUED = numéroté et VERROUILLÉ · CANCELLED = annulé (le numéro reste utilisé)
+//CONVERTED = proforma transformé en facture
+enum DocumentStatus {
+    DRAFT
+    ISSUED
+    CANCELLED
+    CONVERTED
+}
+enum PaymentKind {
+    PAYMENT
+    REFUND
+}
+enum CounterKind {
+    PROFORMA
+    INVOICE
+    RECEIPT
+}
+
+//catalogue de prestations et tarifs du cabinet
+model Service {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    name String
+    code String?
+    priceMinor Int
+    //taux de TVA en points de base (1900 = 19 %) ; 0 = exonéré
+    taxRateBp Int @default(0)
+    active Boolean @default(true)
+    createdAt DateTime @default(now())
+
+    @@index([clinicId])
+}
+
+//proforma OU facture (champ "kind"). Une fois ÉMIS, le document est immuable (trigger PostgreSQL).
+model Invoice {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    patientId String
+    patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+    kind InvoiceKind
+    status DocumentStatus @default(DRAFT)
+    //attribué à l'émission, sans trou, par cabinet et par année (ex. FAC-2026-000001)
+    number String?
+    fiscalYear Int?
+    //identité du patient FIGÉE sur le document (elle ne bouge pas si la fiche change ensuite)
+    patientName String
+    patientAddress String?
+    appointmentId String?
+    //facture créée depuis ce proforma (unique : un proforma ne se convertit qu'une fois)
+    sourceProformaId String? @unique
+    convertedInvoiceId String?
+    currency String @default("TND")
+    issuedAt DateTime?
+    dueDate DateTime? @db.Date
+    notes String?
+    grossMinor Int
+    discountMinor Int
+    taxMinor Int
+    totalMinor Int
+    cancelReason String?
+    cancelledAt DateTime?
+    createdById String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    lines InvoiceLine[]
+    payments Payment[]
+
+    @@unique([clinicId, number])
+    @@index([clinicId, kind, status])
+    @@index([patientId])
+}
+
+model InvoiceLine {
+    id String @id @default(cuid())
+    invoiceId String
+    invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+    position Int
+    description String
+    quantity Int
+    unitPriceMinor Int
+    //remise et TVA en points de base (10000 = 100 %)
+    discountBp Int @default(0)
+    taxRateBp Int @default(0)
+    //montants CALCULÉS par le serveur
+    grossMinor Int
+    discountMinor Int
+    netMinor Int
+    taxMinor Int
+    totalMinor Int
+    serviceId String?
+
+    @@index([invoiceId])
+}
+
+//paiement OU remboursement. En ajout seul : une erreur se corrige par un remboursement, jamais par une modification.
+//On n'enregistre JAMAIS de numéro de carte : "reference" sert à un numéro de virement, de chèque, etc.
+model Payment {
+    id String @id @default(cuid())
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    invoiceId String
+    invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+    kind PaymentKind
+    method PaymentMethod
+    amountMinor Int
+    reference String?
+    note String?
+    //pour un remboursement : le paiement d'origine
+    refundOfId String?
+    //attribué par la base (REC-2026-000001), sans trou
+    receiptNumber String @default("")
+    fiscalYear Int
+    paidAt DateTime @default(now())
+    recordedById String?
+    createdAt DateTime @default(now())
+
+    @@unique([clinicId, receiptNumber])
+    @@index([invoiceId])
+    @@index([refundOfId])
+}
+
+//compteurs de numérotation (une ligne par cabinet, type de document et année)
+model DocumentCounter {
+    clinicId String
+    clinic Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+    kind CounterKind
+    year Int
+    last Int
+
+    @@id([clinicId, kind, year])
 }

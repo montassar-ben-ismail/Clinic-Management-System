@@ -1,23 +1,26 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/session";
+import { getCurrentUser } from "@/lib/session";
+import { PERMISSIONS } from "@/lib/permissions";
 
 //s'execute quand on envoie une requete GET a api/auth/me
 export async function GET(){
-    //1. on lit le cookie et vérifie le JWT
-    const session = await getSession();
-    if(!session){
+    //on lit le cookie, on vérifie le JWT et l'utilisateur en base
+    //(getCurrentUser ne renvoie jamais passwordHash)
+    const user = await getCurrentUser();
+    if(!user){
         return NextResponse.json({error : "Non connecté"},{status:401});
     }
-    //2. on cherche l'utilisateur dans la base avec l'identifiant du JWT
-    //"select" choisit les champs a renvoyer : srtout pass passwordHash
-    const user = await prisma.user.findUnique({
-        where: {id :session.userId},
-        select:{ id : true , name : true , email : true , createdAt : true },
+    return NextResponse.json({
+        user:{
+            id:user.id,
+            name:user.name,
+            email:user.email,
+            //rôle et cabinet ACTIFS ; "memberships" liste tous les cabinets du compte
+            role:user.role,
+            clinicId:user.clinicId,
+            memberships:user.memberships,
+            createdAt:user.createdAt,
+        },
+        permissions: user.role ? PERMISSIONS[user.role] : null,
     });
-    //cas rare : le JWT est valide mais l'utilisateur a été supprimé
-    if(!user){
-        return NextResponse.json({ error : "Non connecté"},{ status:401});
-    }
-    return NextResponse.json({user});
 }

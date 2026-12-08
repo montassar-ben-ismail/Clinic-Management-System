@@ -2,6 +2,7 @@ import { NextResponse,NextRequest } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { resetPasswordSchema } from "@/lib/validations";
+import { logAudit } from "@/lib/audit";
 
 export async function POST(request:NextRequest){
     const body = await request.json().catch(()=>null);
@@ -44,15 +45,17 @@ export async function POST(request:NextRequest){
     }
     const passwordHash = await bcrypt.hash(newPassword,10);
 
-    await prisma.$transaction([
+    const [updatedUser] = await prisma.$transaction([
         prisma.user.update({
             where :{ email : email},
-            data:{ passwordHash }
+            //sessionVersion+1 : toutes les sessions ouvertes sont déconnectées
+            data:{ passwordHash, sessionVersion:{ increment:1 } }
         }),
         prisma.passwordResetCode.delete({
             where : { id: resetRequest.id }
         })
     ]);
+    await logAudit({action:"auth.password_reset",actor:{id:updatedUser.id,email:updatedUser.email}});
     const response = NextResponse.json({
         message : "Mot de passe réinitialisé avec succés"
     })
