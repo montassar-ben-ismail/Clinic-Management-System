@@ -1,5 +1,5 @@
 name : Continues Integration
-on:    #triggers de CI
+on:    #triggers
     push:
         branches:
             - main

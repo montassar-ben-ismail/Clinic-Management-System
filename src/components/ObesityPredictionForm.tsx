@@ -13,8 +13,6 @@ type Prediction={
 export default function ObesityFormSimple(){
     const [form,setForm]=useState({
         Age:"",
-        Height:"",
-        Weight:"",
         FCVC:2,
         NCP:3,
         CH2O:2,
@@ -46,8 +44,6 @@ export default function ObesityFormSimple(){
         const payload={
             ...form,
             Age: Number(form.Age),
-            Height: Number(form.Height),
-            Weight:Number(form.Weight),
             FCVC: Number(form.FCVC),
             NCP: Number(form.NCP),
             CH2O: Number(form.CH2O),
@@ -96,16 +92,6 @@ export default function ObesityFormSimple(){
                         <label className='mb-1 block text-sm font-medium'>Age</label>
                         <input name="Age" value={form.Age} onChange={handleChange} min="14" max="100" placeholder='Age' type="number" className='w-full rounded border p-2' required/>
                     </div>
-                    
-                    <div>
-                        <label className='mb-1 block text-sm font-medium'>Taille en metre</label>
-                        <input name="Height" value={form.Height} onChange={handleChange} min="1.4" max="2.1" step="0.01" placeholder="Ex : 1.75" type="number" className='w-full rounded border p-2' required/>
-                    </div>
-
-                    <div>
-                        <label className='mb-1 block text-sm font-medium'>Poid en Kg</label>
-                        <input name="Weight" value={form.Weight} onChange={handleChange} min="35" max="200" step="0.1" placeholder='Ex : 70' type="number" className='w-full rounded border p-2' required />
-                    </div>
 
                     <div>
                         <label className="mb-1 block text-sm font-medium">antécédents familiaux de surpoids</label>
@@ -135,10 +121,9 @@ export default function ObesityFormSimple(){
                     <div>
                         <label className="mb-1 block text-sm font-medium">nombre des repas principaux par jour</label>
                         <select name="NCP" value={form.NCP} onChange={handleChange} className='w-full rounded border p-2' >
-                            <option value="1"> Un seul repas </option>
-                            <option value="2">Deux repas</option>
+                            <option value="1">1 à 2 repas</option>
                             <option value="3">3 repas</option>
-                            <option value="4">4 repas</option>
+                            <option value="4">Plus de 3 repas</option>
                         </select>
                     </div>
 
@@ -190,7 +175,7 @@ export default function ObesityFormSimple(){
                     <div>
                         <label className="mb-1 block text-sm font-medium">fréquence d&apos;activité physique</label>
                         <select name="FAF" value={form.FAF} onChange={handleChange} className='w-full rounded border p-2'>
-                            <option value="0">Acune activité</option>
+                            <option value="0">Aucune activité</option>
                             <option value="1">1 à 2 jours activité par semaine</option>
                             <option value="2">2 à 4 jours activité par semaine</option>
                             <option value="3">Plus de 4 jours d&apos;activité par semaine</option>
@@ -234,6 +219,9 @@ export default function ObesityFormSimple(){
                         </div>
                         <p className='text-xs text-slate-500'>
                             Modèle : {result.model.name}
+                        </p>
+                        <p className='text-xs text-slate-500'>
+                            Estimation indicative basée sur vos habitudes de vie. Elle ne remplace pas un avis médical.
                         </p>
                     </div>
                 )}
