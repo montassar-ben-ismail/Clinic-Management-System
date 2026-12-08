@@ -138,6 +138,12 @@ export default async function DashboardPage(){
                     </Card>
                 )}
 
+                <Card title="Catégorie de poids" subtitle="Estimation indicative d'une catégorie de poids à partir des habitudes de vie (modèle de prédiction).">
+                    <Link href="/obesity-prediction" className="text-sm font-semibold text-brand-600 hover:underline">
+                        Ouvrir la prédiction →
+                    </Link>
+                </Card>
+
                 {role && can(role,"billing","read") && (
                     <Card title="Facturation" subtitle="Proformas, factures, paiements et reçus en TND.">
                         <Link href="/facturation" className="text-sm font-semibold text-brand-600 hover:underline">
