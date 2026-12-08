@@ -9,7 +9,10 @@ import {
     SESSION_COOKIE ,
     SESSION_DURATION_SECONDS ,
     createSessionToken ,
-    verifySessionToken
+    verifySessionToken,
+    MFA_PENDING_COOKIE,
+    createMfaPendingToken,
+    verifyMfaPendingToken
 } from "@/lib/session-core";
 
 //cookie qui mémorise le cabinet actif (pour les comptes multi-cabinets).
@@ -103,4 +106,22 @@ export async function deleteSession(){
     const cookieStore=await cookies();
     cookieStore.delete(SESSION_COOKIE);
     cookieStore.delete(ACTIVE_CLINIC_COOKIE);
+}
+
+//2FA : après un mot de passe correct, on pose un cookie TEMPORAIRE (10 min) qui prouve seulement
+//que l’étape « mot de passe » est faite. Ce n’est PAS une session : il ne donne accès à aucune page.
+export async function createMfaPendingSession(userId:string){
+    const token=await createMfaPendingToken({userId,purpose:"mfa"});
+    const cookieStore=await cookies();
+    cookieStore.set(MFA_PENDING_COOKIE,token,{...cookieOptions,maxAge:60 * 10});
+}
+
+export async function getMfaPendingSession(){
+    const cookieStore=await cookies();
+    return verifyMfaPendingToken(cookieStore.get(MFA_PENDING_COOKIE)?.value);
+}
+
+export async function deleteMfaPendingSession(){
+    const cookieStore=await cookies();
+    cookieStore.delete(MFA_PENDING_COOKIE);
 }

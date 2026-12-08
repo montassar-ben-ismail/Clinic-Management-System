@@ -78,6 +78,8 @@ All demo accounts share the password `Passw0rd!x` (override it with `DEMO_PASSWO
 | Secretary | `sec@test.fr` | Patients, agenda, billing; no consultation content |
 | Administrator of another clinic | `oth@test.fr` | To check that clinics are isolated from each other |
 
+**Two-factor authentication (2FA).** After a correct password, the app asks for a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy...). On the first login of an account, a QR code is shown to enroll the app; after that the code is only asked again if the last login is more than 7 days old or the last code check more than 30 days old. So **the first login of each demo account requires scanning a QR code** with an authenticator app. After 5 wrong codes, further attempts are blocked for 15 minutes.
+
 The public booking page of the demo clinic is <http://localhost:3000/rdv/cabinet-test>.
 
 > **Security:** the seed script creates accounts with a known password, so it refuses to run when `NODE_ENV=production` or when the database is not on the local machine. Never use the demo accounts outside local development.
@@ -95,6 +97,7 @@ Switching between roles is the best way to test permissions: each role only reac
 
 ### Good to know
 
+- **Obesity prediction page** (`/obesity-prediction`, login required) calls a separate ML service at `ML_API_URL` (default `http://127.0.0.1:8000`). That service is not part of this repository: without it the page answers "Service de prédiction indisponible".
 - **Emails are not sent without `RESEND_API_KEY`.** Invitations and password-reset codes are sent by email only; without a key the app logs an error and shows no link or code. To test those flows, set `RESEND_API_KEY` and `MAIL_FROM` in `.env`.
 - **Stop:** `docker stop moncabinet-db`, then stop the dev server (Ctrl+C). Start again with `docker start moncabinet-db`.
 - **Reset everything** (deletes all data): `docker rm -f moncabinet-db && docker volume rm moncabinet-data`, then repeat steps 2 to 5.
@@ -109,8 +112,10 @@ Switching between roles is the best way to test permissions: each role only reac
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | Type check |
 | `npx prisma migrate deploy` | Apply database migrations |
+| `docker build -f DockerFile -t moncabinet .` | Build the app image (pass the real `.env` values when running the container) |
 
 ## Learn more
 
 - [Next.js documentation](https://nextjs.org/docs)
+- Continuous integration: [.github/workflows/main.yml](./.github/workflows/main.yml) runs the TypeScript check on every push and pull request.
 - [Prisma documentation](https://www.prisma.io/docs)

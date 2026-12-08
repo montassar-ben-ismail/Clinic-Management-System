@@ -164,6 +164,14 @@ model User {
     passwordHash String
     //incrémenté pour invalider toutes les sessions (JWT) déjà émises
     sessionVersion Int @default(0)
+
+    //double authentification (TOTP)
+    lastLoginAt DateTime?
+    lastMfaVerifiedAt DateTime?
+    totpSecret String?
+    totpPendingSecret String?
+    //codes de secours (hachés)
+    recoveryCodeHash String[] @default([])
     createdAt DateTime @default(now())
     memberships Membership[]
     invitationsSent Invitation[]
@@ -221,6 +229,8 @@ model AuditLog {
     @@index([clinicId, createdAt])
     @@index([actorId])
 }
+
+
 model PasswordResetCode{
     id String @id @default(cuid())
     email String

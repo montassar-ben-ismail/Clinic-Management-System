@@ -40,6 +40,10 @@ export type UserMinAggregateOutputType = {
   name: string | null
   passwordHash: string | null
   sessionVersion: number | null
+  lastLoginAt: Date | null
+  lastMfaVerifiedAt: Date | null
+  totpSecret: string | null
+  totpPendingSecret: string | null
   createdAt: Date | null
 }
 
@@ -49,6 +53,10 @@ export type UserMaxAggregateOutputType = {
   name: string | null
   passwordHash: string | null
   sessionVersion: number | null
+  lastLoginAt: Date | null
+  lastMfaVerifiedAt: Date | null
+  totpSecret: string | null
+  totpPendingSecret: string | null
   createdAt: Date | null
 }
 
@@ -58,6 +66,11 @@ export type UserCountAggregateOutputType = {
   name: number
   passwordHash: number
   sessionVersion: number
+  lastLoginAt: number
+  lastMfaVerifiedAt: number
+  totpSecret: number
+  totpPendingSecret: number
+  recoveryCodeHash: number
   createdAt: number
   _all: number
 }
@@ -77,6 +90,10 @@ export type UserMinAggregateInputType = {
   name?: true
   passwordHash?: true
   sessionVersion?: true
+  lastLoginAt?: true
+  lastMfaVerifiedAt?: true
+  totpSecret?: true
+  totpPendingSecret?: true
   createdAt?: true
 }
 
@@ -86,6 +103,10 @@ export type UserMaxAggregateInputType = {
   name?: true
   passwordHash?: true
   sessionVersion?: true
+  lastLoginAt?: true
+  lastMfaVerifiedAt?: true
+  totpSecret?: true
+  totpPendingSecret?: true
   createdAt?: true
 }
 
@@ -95,6 +116,11 @@ export type UserCountAggregateInputType = {
   name?: true
   passwordHash?: true
   sessionVersion?: true
+  lastLoginAt?: true
+  lastMfaVerifiedAt?: true
+  totpSecret?: true
+  totpPendingSecret?: true
+  recoveryCodeHash?: true
   createdAt?: true
   _all?: true
 }
@@ -191,6 +217,11 @@ export type UserGroupByOutputType = {
   name: string | null
   passwordHash: string
   sessionVersion: number
+  lastLoginAt: Date | null
+  lastMfaVerifiedAt: Date | null
+  totpSecret: string | null
+  totpPendingSecret: string | null
+  recoveryCodeHash: string[]
   createdAt: Date
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
@@ -223,6 +254,11 @@ export type UserWhereInput = {
   name?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   sessionVersion?: Prisma.IntFilter<"User"> | number
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  lastMfaVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  totpPendingSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  recoveryCodeHash?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
   invitationsSent?: Prisma.InvitationListRelationFilter
@@ -237,6 +273,11 @@ export type UserOrderByWithRelationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  recoveryCodeHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   memberships?: Prisma.MembershipOrderByRelationAggregateInput
   invitationsSent?: Prisma.InvitationOrderByRelationAggregateInput
@@ -254,6 +295,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   sessionVersion?: Prisma.IntFilter<"User"> | number
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  lastMfaVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  totpPendingSecret?: Prisma.StringNullableFilter<"User"> | string | null
+  recoveryCodeHash?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   memberships?: Prisma.MembershipListRelationFilter
   invitationsSent?: Prisma.InvitationListRelationFilter
@@ -268,6 +314,11 @@ export type UserOrderByWithAggregationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrderInput | Prisma.SortOrder
+  recoveryCodeHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
@@ -285,6 +336,11 @@ export type UserScalarWhereWithAggregatesInput = {
   name?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   sessionVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
+  lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  lastMfaVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  totpSecret?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  totpPendingSecret?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  recoveryCodeHash?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
@@ -294,6 +350,11 @@ export type UserCreateInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
@@ -308,6 +369,11 @@ export type UserUncheckedCreateInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -322,6 +388,11 @@ export type UserUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
@@ -336,6 +407,11 @@ export type UserUncheckedUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -350,6 +426,11 @@ export type UserCreateManyInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
 }
 
@@ -359,6 +440,11 @@ export type UserUpdateManyMutationInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -368,6 +454,11 @@ export type UserUncheckedUpdateManyInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -377,6 +468,11 @@ export type UserCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrder
+  totpSecret?: Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrder
+  recoveryCodeHash?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -390,6 +486,10 @@ export type UserMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrder
+  totpSecret?: Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -399,6 +499,10 @@ export type UserMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
+  lastMfaVerifiedAt?: Prisma.SortOrder
+  totpSecret?: Prisma.SortOrder
+  totpPendingSecret?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -414,6 +518,15 @@ export type UserScalarRelationFilter = {
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserCreaterecoveryCodeHashInput = {
+  set: string[]
+}
+
+export type UserUpdaterecoveryCodeHashInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type UserCreateNestedOneWithoutMembershipsInput = {
@@ -494,6 +607,11 @@ export type UserCreateWithoutMembershipsInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
   workingHours?: Prisma.WorkingHoursCreateNestedManyWithoutPractitionerInput
@@ -507,6 +625,11 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
   workingHours?: Prisma.WorkingHoursUncheckedCreateNestedManyWithoutPractitionerInput
@@ -536,6 +659,11 @@ export type UserUpdateWithoutMembershipsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
   workingHours?: Prisma.WorkingHoursUpdateManyWithoutPractitionerNestedInput
@@ -549,6 +677,11 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
   workingHours?: Prisma.WorkingHoursUncheckedUpdateManyWithoutPractitionerNestedInput
@@ -562,6 +695,11 @@ export type UserCreateWithoutInvitationsSentInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   workingHours?: Prisma.WorkingHoursCreateNestedManyWithoutPractitionerInput
@@ -575,6 +713,11 @@ export type UserUncheckedCreateWithoutInvitationsSentInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   workingHours?: Prisma.WorkingHoursUncheckedCreateNestedManyWithoutPractitionerInput
@@ -604,6 +747,11 @@ export type UserUpdateWithoutInvitationsSentInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   workingHours?: Prisma.WorkingHoursUpdateManyWithoutPractitionerNestedInput
@@ -617,6 +765,11 @@ export type UserUncheckedUpdateWithoutInvitationsSentInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   workingHours?: Prisma.WorkingHoursUncheckedUpdateManyWithoutPractitionerNestedInput
@@ -630,6 +783,11 @@ export type UserCreateWithoutWorkingHoursInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
@@ -643,6 +801,11 @@ export type UserUncheckedCreateWithoutWorkingHoursInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -672,6 +835,11 @@ export type UserUpdateWithoutWorkingHoursInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
@@ -685,6 +853,11 @@ export type UserUncheckedUpdateWithoutWorkingHoursInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -698,6 +871,11 @@ export type UserCreateWithoutTimeOffsInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
@@ -711,6 +889,11 @@ export type UserUncheckedCreateWithoutTimeOffsInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -740,6 +923,11 @@ export type UserUpdateWithoutTimeOffsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
@@ -753,6 +941,11 @@ export type UserUncheckedUpdateWithoutTimeOffsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -766,6 +959,11 @@ export type UserCreateWithoutAppointmentsInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInvitedByInput
@@ -779,6 +977,11 @@ export type UserUncheckedCreateWithoutAppointmentsInput = {
   name?: string | null
   passwordHash: string
   sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  lastMfaVerifiedAt?: Date | string | null
+  totpSecret?: string | null
+  totpPendingSecret?: string | null
+  recoveryCodeHash?: Prisma.UserCreaterecoveryCodeHashInput | string[]
   createdAt?: Date | string
   memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
   invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByInput
@@ -808,6 +1011,11 @@ export type UserUpdateWithoutAppointmentsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUpdateManyWithoutInvitedByNestedInput
@@ -821,6 +1029,11 @@ export type UserUncheckedUpdateWithoutAppointmentsInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMfaVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpPendingSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recoveryCodeHash?: Prisma.UserUpdaterecoveryCodeHashInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
   invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByNestedInput
@@ -901,6 +1114,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   passwordHash?: boolean
   sessionVersion?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   invitationsSent?: boolean | Prisma.User$invitationsSentArgs<ExtArgs>
@@ -916,6 +1134,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   passwordHash?: boolean
   sessionVersion?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -925,6 +1148,11 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   passwordHash?: boolean
   sessionVersion?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
@@ -934,10 +1162,15 @@ export type UserSelectScalar = {
   name?: boolean
   passwordHash?: boolean
   sessionVersion?: boolean
+  lastLoginAt?: boolean
+  lastMfaVerifiedAt?: boolean
+  totpSecret?: boolean
+  totpPendingSecret?: boolean
+  recoveryCodeHash?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "sessionVersion" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "sessionVersion" | "lastLoginAt" | "lastMfaVerifiedAt" | "totpSecret" | "totpPendingSecret" | "recoveryCodeHash" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   invitationsSent?: boolean | Prisma.User$invitationsSentArgs<ExtArgs>
@@ -964,6 +1197,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string | null
     passwordHash: string
     sessionVersion: number
+    lastLoginAt: Date | null
+    lastMfaVerifiedAt: Date | null
+    totpSecret: string | null
+    totpPendingSecret: string | null
+    recoveryCodeHash: string[]
     createdAt: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -1398,6 +1636,11 @@ export interface UserFieldRefs {
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly sessionVersion: Prisma.FieldRef<"User", 'Int'>
+  readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly lastMfaVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly totpSecret: Prisma.FieldRef<"User", 'String'>
+  readonly totpPendingSecret: Prisma.FieldRef<"User", 'String'>
+  readonly recoveryCodeHash: Prisma.FieldRef<"User", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     

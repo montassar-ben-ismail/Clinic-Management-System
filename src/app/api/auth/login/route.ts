@@ -2,8 +2,17 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations";
-import { createSession } from "@/lib/session";
+import { createMfaPendingSession, createSession } from "@/lib/session";
 import { logAudit } from "@/lib/audit";
+
+const DAY_MS=24*60*60*1000;
+
+function isOlderThan(date:Date | null,days:number) : boolean{
+    if(!date){
+        return true;
+    }
+    return Date.now()-date.getTime() > days*DAY_MS;
+}
 
 //execute quand on envoie une requete POST a api/auth/login
 export async function POST(request:Request){
@@ -40,12 +49,26 @@ export async function POST(request:Request){
         { status : 401}
     );
     }
-    //4.tous est bon: on crée la session (JWT dans le cookie)
+    //4.double authentification : exigée si aucun secret TOTP n’est configuré, si la dernière
+    //connexion date de plus de 7 jours ou la dernière vérification de plus de 30 jours.
+    //On pose alors seulement un cookie TEMPORAIRE : la vraie session n’est créée qu’après le code.
+    const mfaRequired=isOlderThan(user.lastLoginAt,7) || isOlderThan(user.lastMfaVerifiedAt,30) || !user.totpSecret;
+    if(mfaRequired){
+        await createMfaPendingSession(user.id);
+        return NextResponse.json({
+            mfaRequired:true,
+            setupRequired:!user.totpSecret,
+        });
+    }
+
+    //5.tous est bon: on crée la session (JWT dans le cookie)
+    await prisma.user.update({where:{id:user.id},data:{lastLoginAt:new Date()}});
     await createSession(user);
     await logAudit({action:"auth.login",actor:{id:user.id,email:user.email}});
 
     //on revoie les infos publiques , jamais le passwordHach
     return NextResponse.json({
+        mfaRequired:false,
         user : {id : user.id , name : user.name , email : user.email },
     });
 

@@ -24,6 +24,13 @@ export type SessionPayLoad={
     sv:number;
 };
 
+export const MFA_PENDING_COOKIE = "mfa_pending";
+export type MfaPendingPayload = {
+    userId : string;
+    purpose : "mfa";
+};
+
+
 //fabriquer un jwt a partir de l'identifiant d'un utilisateur
 export async function createSessionToken(payload:SessionPayLoad){
     return new SignJWT(payload)
@@ -51,3 +58,27 @@ export async function verifySessionToken(token:string|undefined):Promise<Session
         return null;
     }
 }
+
+export async function createMfaPendingToken(payload: MfaPendingPayload){
+    return new SignJWT(payload)
+                .setProtectedHeader({alg:"HS256"})
+                .setIssuedAt()
+                .setExpirationTime("10m")
+                .sign(key);
+};
+
+export async function verifyMfaPendingToken(token:string | undefined){
+    if(!token){
+        return null;
+    }
+    try{
+        const {payload}=await jwtVerify(token,key,{algorithms:["HS256"]});
+        if (payload.purpose !== "mfa"){
+            return null;
+        }
+        return payload as MfaPendingPayload;
+    }catch{
+        return null;
+    }
+}
+

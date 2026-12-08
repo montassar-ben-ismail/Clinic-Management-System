@@ -1,0 +1,12 @@
+FROM node:22-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+#des fausses secret pour lancer le build de image juste apres le build lorsque en lance la contenaire depuis 
+#l'image en donne les vrai variable .env en parametre de commande
+ARG DATABASE_URL="postgresql://build:build@localhost:5432/build"
+ARG SESSION_SECRET="build-only-secret"
+RUN DATABASE_URL="$DATABASE_URL" SESSION_SECRET="$SESSION_SECRET" npm run build
+EXPOSE 3000
+CMD ["npm","start"]

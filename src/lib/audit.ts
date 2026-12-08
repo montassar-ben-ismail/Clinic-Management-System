@@ -18,6 +18,7 @@ import type { InputJsonValue } from "@/generated/prisma/internal/prismaNamespace
 export const AUDIT_LABELS: Record<string, string> = {
     "auth.login": "Connexion",
     "auth.login_failed": "Échec de connexion",
+    "auth.mfa_failed": "Échec de la double authentification",
     "auth.logout_all": "Déconnexion de tous les appareils",
     "auth.password_reset": "Mot de passe réinitialisé",
     "clinic.create": "Cabinet créé",

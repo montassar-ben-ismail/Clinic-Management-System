@@ -37,5 +37,5 @@ async function hasValidSignature(token: string | undefined): Promise<boolean> {
 
 //les valeurs de « matcher » doivent être des constantes (analysées au build)
 export const config = {
-    matcher: ["/dashboard/:path*", "/patients/:path*", "/agenda/:path*", "/consultations/:path*", "/facturation/:path*", "/indicateurs/:path*"],
+    matcher: ["/dashboard/:path*", "/patients/:path*", "/agenda/:path*", "/consultations/:path*", "/facturation/:path*", "/indicateurs/:path*", "/obesity-prediction/:path*"],
 };
