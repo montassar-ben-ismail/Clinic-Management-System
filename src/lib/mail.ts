@@ -14,14 +14,17 @@ export function escapeHtml(value: string) {
 //On ne la déduit JAMAIS de l'en-tête Host de la requête (risque d'injection
 //d'en-tête Host : un lien d'invitation pointant vers un site pirate).
 export function getAppUrl() {
-    const url = process.env.APP_URL;
-    if (url) {
-        return url.replace(/\/$/, "");
+    // En développement : toujours localhost
+    if (process.env.NODE_ENV !== "production") {
+        return "http://localhost:3000";
     }
-    if (process.env.NODE_ENV === "production") {
+
+    // En production : le lien d'hébergement, défini sur Vercel
+    const url = process.env.APP_URL;
+    if (!url) {
         throw new Error("APP_URL est manquant dans les variables d'environnement");
     }
-    return "http://localhost:3000";
+    return url.replace(/\/$/, "");
 }
 
 //envoie un email ; renvoie true en cas de succès, false sinon
