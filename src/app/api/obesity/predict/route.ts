@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/session";
 import { readJsonLimited } from "@/lib/http";
 
-const ML_API_URL= process.env.ML_API_URL ?? "http://127.0.0.1:8000";
+
+const ML_API_URL=(process.env.NODE_ENV==="production"?process.env.ML_API_URL_PROD:process.env.ML_API_URL_DEV)
+
 
 export async function POST(request:Request){
     //réservé aux utilisateurs connectés : sans cela, n’importe qui sur Internet pourrait
