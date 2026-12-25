@@ -1,9 +1,19 @@
+import { redirect } from "next/navigation";
+import AppShell from "@/components/AppShell";
 import ObesityFormSimple from "@/components/ObesityPredictionForm";
+import { getCurrentUser } from "@/lib/session";
 
-export default function ObesityPredictionPage(){
+export const instant=false;
+
+export default async function ObesityPredictionPage(){
+    //page réservée aux utilisateurs connectés (le proxy ne vérifie que la signature du jeton)
+    const user=await getCurrentUser();
+    if(!user){
+        redirect("/login");
+    }
     return (
-        <main className="min-h-screen bg-slate-100 p-6">
+        <AppShell user={user} active="dashboard">
             <ObesityFormSimple/>
-        </main>
+        </AppShell>
     );
 }

@@ -12,83 +12,83 @@ This document is the reference list for planned features. The checkboxes represe
 
 ### MVP
 
-- [ ] Implement authentication: registration, login, logout, and current-session verification.
-- [ ] Create a clinic and its profile (name, address, phone, specialty).
-- [ ] Invite users to a clinic.
-- [ ] Manage `ADMIN`, `PRACTITIONER`, and `SECRETARY` roles.
-- [ ] Define permissions by module.
-- [ ] Keep sessions secure and support signing out all devices.
-- [ ] Reset passwords through a secure workflow.
+- [x] Implement authentication: registration, login, logout, and current-session verification.
+- [x] Create a clinic and its profile (name, address, phone, specialty).
+- [x] Invite users to a clinic.
+- [x] Manage `ADMIN`, `PRACTITIONER`, and `SECRETARY` roles.
+- [x] Define permissions by module.
+- [x] Keep sessions secure and support signing out all devices.
+- [x] Reset passwords through a secure workflow.
 
 ### Phase 2
 
-- [ ] Manage multiple clinics or locations for one account.
-- [ ] Add an audit log for sensitive actions.
-- [ ] Add two-factor authentication.
+- [x] Manage multiple clinics or locations for one account.
+- [x] Add an audit log for sensitive actions.
+- [x] Add two-factor authentication.
 
 ## 2. Patients and records
 
 ### MVP
 
-- [ ] Create, edit, archive, and search for a patient.
-- [ ] Store identity, contact details, and emergency contact information.
-- [ ] Detect duplicates using email, phone, and identity information.
-- [ ] Display the timeline of appointments, consultations, invoices, and payments.
-- [ ] Add tags and administrative notes.
-- [ ] Import patients from a controlled CSV file.
+- [x] Create, edit, archive, and search for a patient.
+- [x] Store identity, contact details, and emergency contact information.
+- [x] Detect duplicates using email, phone, and identity information.
+- [ ] Display the timeline of appointments, consultations, invoices, and payments. (timeline built; patient-record events, appointments and consultations feed it — invoices and payments plug in when billing exists)
+- [x] Add tags and administrative notes.
+- [x] Import patients from a controlled CSV file.
 
 ### Phase 2
 
-- [ ] Manage patient communication consent.
-- [ ] Attach documents and results with access control.
-- [ ] Export or anonymize data according to authorized permissions.
+- [x] Manage patient communication consent.
+- [x] Attach documents and results with access control.
+- [x] Export or anonymize data according to authorized permissions.
 
 ## 3. Scheduling and appointments
 
 ### MVP
 
-- [ ] Display schedules by day, week, and practitioner.
-- [ ] Configure working hours, breaks, leave, and holidays.
-- [ ] Define consultation types, duration, and price.
-- [ ] Create, move, confirm, cancel, and mark appointments as no-show.
-- [ ] Block overlapping appointments on the server.
-- [ ] Search for a patient while booking.
-- [ ] Support `REQUESTED`, `CONFIRMED`, `COMPLETED`, `CANCELLED`, and `NO_SHOW` statuses.
+- [x] Display schedules by day, week, and practitioner.
+- [x] Configure working hours, breaks, leave, and holidays.
+- [x] Define consultation types, duration, and price.
+- [x] Create, move, confirm, cancel, and mark appointments as no-show.
+- [x] Block overlapping appointments on the server.
+- [x] Search for a patient while booking.
+- [x] Support `REQUESTED`, `CONFIRMED`, `COMPLETED`, `CANCELLED`, and `NO_SHOW` statuses.
 
 ### Phase 2
 
-- [ ] Publish a public appointment-booking page.
-- [ ] Let patients choose a practitioner and consultation type.
-- [ ] Add a waiting list and propose newly available slots.
-- [ ] Manage recurring appointments.
+- [x] Publish a public appointment-booking page.
+- [x] Let patients choose a practitioner and consultation type.
+- [x] Add a waiting list and propose newly available slots.
+- [x] Manage recurring appointments.
 
 ## 4. Consultations and follow-up
 
 ### MVP
 
-- [ ] Open a consultation from an appointment.
-- [ ] Record the reason, observations, services, and follow-up plan.
-- [ ] Add vital signs or specialty-specific fields.
-- [ ] Sign and lock a consultation after validation.
-- [ ] Display patient history with permission checks.
+- [x] Open a consultation from an appointment.
+- [x] Record the reason, observations, services, and follow-up plan.
+- [x] Add vital signs or specialty-specific fields.
+- [x] Sign and lock a consultation after validation.
+- [x] Display patient history with permission checks.
 
 ### Phase 2
 
-- [ ] Use specialty-specific note templates.
-- [ ] Generate a validated printable or PDF document.
-- [ ] Add prescriptions and referral letters only after legal and business validation.
+- [x] Use specialty-specific note templates.
+- [x] Generate a validated printable or PDF document. (print-optimized page; "Save as PDF" via the browser print dialog; signed consultations only)
+- [ ] Add prescriptions and referral letters only after legal and business validation. (intentionally NOT implemented: blocked until the legal/business questions are answered)
 
 ## 5. Billing and payments
 
 ### MVP
 
-- [ ] Create a service and tariff catalogue in TND.
-- [ ] Generate a proforma from a consultation or service.
-- [ ] Convert a proforma into an invoice.
-- [ ] Add line items, discounts, taxes, and server-side totals.
-- [ ] Record cash, card, bank transfer, and other enabled payment methods.
-- [ ] Manage partial payments, refunds, and outstanding balances.
-- [ ] Produce a printable receipt.
+- [x] Create a service and tariff catalogue in TND.
+- [x] Generate a proforma from a consultation or service. (from an appointment's consultation type, or from catalogue services)
+- [x] Convert a proforma into an invoice.
+- [x] Add line items, discounts, taxes, and server-side totals.
+- [x] Record cash, card, bank transfer, and other enabled payment methods. (records the payment; no card processing, card numbers are rejected)
+- [x] Manage partial payments, refunds, and outstanding balances.
+- [x] Produce a printable receipt.
 
 ### Phase 2
 
@@ -134,10 +134,10 @@ This document is the reference list for planned features. The checkboxes represe
 
 ### MVP
 
-- [ ] Display today's appointments and pending tasks.
-- [ ] Display consultation, no-show, and cancellation counts.
-- [ ] Display revenue, payments, and outstanding balances for a period.
-- [ ] Filter indicators by practitioner and period.
+- [x] Display today's appointments and pending tasks.
+- [x] Display consultation, no-show, and cancellation counts.
+- [x] Display revenue, payments, and outstanding balances for a period.
+- [x] Filter indicators by practitioner and period.
 
 ### Phase 3
 

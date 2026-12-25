@@ -1,24 +1,29 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/session"
+import { getCurrentUser } from "@/lib/session";
+import { readJsonLimited } from "@/lib/http";
 
-const ML_API_URL= process.env.ML_API_URL ?? "http://127.0.0.1:8000";
+
+const ML_API_URL=(process.env.NODE_ENV==="production"?process.env.ML_API_URL_PROD:process.env.ML_API_URL_DEV)
+
 
 export async function POST(request:Request){
-
-    const session = await getSession()
-    if(!session){
-        return NextResponse.json({error:"session non valide"},{status:401})
+    //réservé aux utilisateurs connectés : sans cela, n’importe qui sur Internet pourrait
+    //utiliser le service de prédiction (et lui envoyer des données de santé)
+    const user = await getCurrentUser();
+    if(!user){
+        return NextResponse.json({error:"Non connecté"},{status:401});
     }
-    const body = await request.json().catch(()=>null);
 
-    
-    if(!body){
+    //corps limité à 4 Ko
+    const body = await readJsonLimited(request,4_000);
+
+    if(!body || typeof body!=="object" || Array.isArray(body)){
         return NextResponse.json(
             {error:"Corps de requete JSON invalide"},{status:400}
         );
     }
     try{
-        //apelle API ML 
+        //apelle API ML
         const response= await fetch(`${ML_API_URL}/predict`,{
             method:"POST",
             headers:{"Content-Type":"application/json"},
